@@ -1,0 +1,56 @@
+---
+import Site from '../layouts/Site.astro';
+import Explorer from '../components/Explorer.astro';
+import {gh} from '../library';
+import smoke from '../../public/data/smoke.json';
+import cohorts from '../../public/data/cohorts.json';
+import drills from '../../public/data/drills.json';
+import performance from '../../public/data/performance.json';
+const pct=(v:number)=>(v*100).toFixed(2)+'%';
+const labels:Record<string,string>={late_arriving_cdc:'Change data capture',point_in_time_features:'Temporal features',silent_unit_drift:'Unit contracts'};
+const notes:Record<string,string>={
+ 'duplicate-delivery':'Forty deliveries resolve to twenty accounts after deduplication.',
+ 'late-update':'Version 3 survives a late version 2.',
+ 'deleted-records':'The tombstone prevents an old update from reviving a deleted account.',
+ 'additive-schema':'The extra channel field is ignored after required columns pass validation.',
+ 'breaking-schema':'Quarantine the incompatible batch until its producer supplies a compatible contract.',
+ 'partial-write':'The writer stopped after writing Parquet. Replay into a fresh candidate.',
+ 'interrupted':'The manifest was written but promotion was interrupted. Resume from the committed checkpoint.',
+ 'missing-partition':'Restore the missing bytes and verify the digest before retrying.',
+ 'historical-backfill':'Replaying older versions leaves version 4 intact.',
+ 'corrupt-input':'A digest mismatch blocks publication. Restore the verified input before replay.',
+ 'small-files':'Twenty-one source partitions compact into one curated state file.',
+ 'incorrect-aggregation':'A one-cent discrepancy fails reconciliation. Recompute the totals before retrying.'
+};
+const sizes=[...new Set(performance.map(r=>r.rows))];
+---
+<Site title="Research" description="Interactive results for pipeline repair, probability calibration and twelve controlled lakehouse failures.">
+<div class="intro"><span class="label">Reproducible experiments</span><h1>Research</h1><p class="lead">Change a cohort, a task or a failure mode to inspect the recorded result. These examples use published snapshots and run in your browser.</p><div class="links"><a href="#benchmark">AI agents</a><a href="#cohorts">Machine learning</a><a href="#recovery">Data platforms</a></div></div>
+<section class="pair" id="benchmark">
+<div><span class="label">01 / PipelineBench</span><h2>What did the agent actually fix?</h2><p>In a single v0.2 smoke run, Codex passed additional checks on three tasks. Each category contains one example. Validation times exclude the time spent writing code. This sample is too small to compare models.</p>
+<div class="links"><a href={gh+'/pipelinebench/blob/dcb8571/docs/baselines.md'}>Run notes ↗</a><a href="/data/smoke.json">Task data</a></div></div>
+<Explorer id="task" label="Evaluation / v0.2" title="Task category" choices={smoke.map(r=>({key:r.task,text:labels[r.task],body:'1 of 1 tasks passed. All '+r.checks+' checks passed in '+r.seconds.toFixed(3)+' seconds.'}))}/>
+</section>
+<section class="pair" id="trace">
+<div><span class="label">02 / Repair walkthrough</span><h2>Can a stale update undo a deletion?</h2><p>Follow the documented reference repair for late arrivals. The baseline run and this reference walkthrough are separate artifacts. Each step is recorded, with no live model call.</p><a href={gh+'/pipelinebench/blob/dcb8571/docs/demo.md'}>Terminal transcript ↗</a></div>
+<Explorer id="step" label="Reference repair / CDC" title="Validation stage" choices={[
+ {key:'fail',text:'01 · Observe failure',body:'FAIL in 0.231 seconds. The starter treats arrival order as version order, so a delayed event can overwrite a newer record.'},
+ {key:'repair',text:'02 · Change the checkpoint',body:'The reference carries the greatest version and offset into the next batch, keeping the checkpoint even for deletions.'},
+ {key:'pass',text:'03 · Replay validation',body:'PASS in 0.253 seconds. A batch-only sort would still lose information between batches.'}
+]}/>
+</section>
+<section class="pair" id="cohorts">
+<div><span class="label">03 / Temporal ML Lab</span><h2>When does old data hurt?</h2><p>The rolling model uses four mature cohorts. The expanding model keeps all eligible years. Shorter history improved Brier loss in four years and hurt in 2014. Lower loss is better.</p><div class="links"><a href={gh+'/temporal-ml-lab/blob/main/research.md'}>Six studies ↗</a><a href="/data/cohorts.json">Annual data</a></div></div>
+<Explorer id="year" label="Three-year charge-offs" title="Disbursement year" choices={cohorts.filter(r=>r.model==='expanding').map(r=>{
+const s=cohorts.find(s=>s.year===r.year&&s.model==='rolling')!;
+return {key:String(r.year),text:r.year+' · '+r.n.toLocaleString('en-US')+' loans',body:'Observed '+pct(r.observed)+'. Expanding forecast '+pct(r.predicted)+' (Brier '+r.brier.toFixed(5)+'). Rolling forecast '+pct(s.predicted)+' (Brier '+s.brier.toFixed(5)+').'}
+})}/>
+</section>
+<section class="pair" id="recovery">
+<div><span class="label">04 / Lakehouse Reliability Lab</span><h2>What do readers see after a failed write?</h2><p>Each drill starts with twenty synthetic accounts. The writer checks the candidate state before moving a pointer to the new snapshot. A failure can leave files behind while readers still see consistent totals.</p><div class="links"><a href={gh+'/lakehouse-reliability-lab/blob/main/docs/reliability.md'}>Read the drills ↗</a><a href="/data/drills.json">Run data</a></div></div>
+<Explorer id="drill" label="Recovery walkthrough" title="Injected fault" choices={drills.map(d=>({key:d.scenario,text:d.scenario.replaceAll('-',' '),body:notes[d.scenario]+(d.preserved?' Previous publication preserved.':'')+' Active accounts in the recorded snapshot: '+d.active+'.'}))}/>
+</section>
+<details><summary>Compare local rebuild and incremental timings</summary><p>Median seconds on a local ARM Mac, with DuckDB on two threads and a 1 GB memory limit. Storage and repeated verification costs affect these results.</p>
+{sizes.map(n=><p>{n.toLocaleString('en-US')} records · {performance.filter(d=>d.rows===n).map(d=>d.mode+' '+d.seconds.toFixed(3)+' s').join(' · ')}</p>)}<a href="/data/performance.json">Download medians</a></details>
+<p><a href="/data/sources.json">Source revisions for these extracts</a></p>
+</Site>

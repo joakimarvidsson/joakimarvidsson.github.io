@@ -1,0 +1,32 @@
+---
+import {gh} from '../library';
+import '../style.css';
+const {title, description}=Astro.props;
+const pages=['Projects','Research','Products','Writing','About','Contact'];
+const canonical = new URL(Astro.url.pathname,Astro.site);
+const pageTitle = title ? title+' · Joakim Arvidsson' : 'Joakim Arvidsson · AI & Data Engineering';
+const schema = { '@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:'Joakim Arvidsson',url:Astro.site,jobTitle:'Senior Data Engineer',sameAs:[gh]} };
+---
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{pageTitle}</title>
+<meta name="description" content={description}/>
+<meta property="og:title" content={pageTitle}/>
+<meta property="og:description" content={description}/>
+<meta property="og:url" content={canonical}/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content={new URL('/cover.png',Astro.site)}/>
+<meta name="twitter:card" content="summary_large_image"/>
+<link rel="canonical" href={canonical}/>
+<link rel="icon" href="/mark.svg" type="image/svg+xml"/>
+<link rel="alternate" type="application/rss+xml" title="Research and writing" href="/rss.xml"/>
+{!title && <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)}/>}
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="/"><img src="/mark.svg" alt="" width="35" height="35"/>Joakim Arvidsson</a>
+<nav aria-label="Main">{pages.map(p=><a href={'/'+p.toLowerCase()+'/'} aria-current={p===title?'page':undefined}>{p}</a>)}</nav></header>
+<main id="main"><slot/></main>
+<footer><span>Joakim Arvidsson · Brisbane, Australia</span><div><a href={gh}>GitHub ↗</a><a href="/rss.xml">RSS</a><a href="/contact/">Contact</a></div></footer>
+</body></html>

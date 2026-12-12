@@ -1,0 +1,19 @@
+---
+import Site from '../layouts/Site.astro';
+import Explorer from '../components/Explorer.astro';
+import brands from '../../public/data/brands.json';
+import {gh} from '../library';
+---
+<Site title="Products" description="Search SBA franchise lending history and explore tools for evaluating coding agents.">
+<div class="intro"><span class="label">Independent products</span><h1>Tools for real decisions</h1><p class="lead">One helps people research a franchise. The other helps engineering teams evaluate the agents they trust with their data.</p></div>
+<section id="franchise" class="pair">
+<div><span class="label">Live / Public data</span><h2>Franchise Loan Stats</h2><p>What happened to other borrowers who financed the same franchise? Explore SBA 7(a) loan outcomes by brand, lender and industry. The live site explains matching decisions and the limits of comparisons.</p>
+<a class="button" href="https://franchiseloanstats.com/">Explore the site ↗</a></div>
+<a href="https://franchiseloanstats.com/"><img src="/search.png" alt="Franchise Loan Stats brand search and cohort comparison" width="1280" height="800"/></a>
+</section>
+<section class="pair"><div><h2>Look behind the percentage</h2><p>These are the 15 largest brand cohorts by disbursed loans approved in fiscal years 2012–21. The intervals describe uncertainty around observed charge-offs. A charge-off alone cannot establish a business closure.</p>
+<p>Adapted from <a href="https://franchiseloanstats.com/methodology/">Franchise Loan Stats</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Data through September 2026.</p></div>
+<Explorer id="brand" label="Sample / FY2012–21" title="Choose a brand" choices={brands.map(b=>({key:b.slug,text:b.name,body:b.rate+'% charged off among '+b.n.toLocaleString('en-US')+' disbursed loans. The 95% Wilson interval runs from '+b.low+'% to '+b.high+'%.',url:'https://franchiseloanstats.com/brands/'+b.slug+'/'}))}/>
+</section>
+<section class="pair"><div><span class="label">Open benchmark</span><h2>PipelineBench</h2><p>Test how a coding agent handles late records, feature leakage and silent changes in units. Start with local fixtures and compare proposed repairs against additional checks.</p></div><div class="links"><a href="/research/#benchmark">Inspect a run →</a><a href={gh+'/pipelinebench'}>Get the harness ↗</a></div></section>
+</Site>

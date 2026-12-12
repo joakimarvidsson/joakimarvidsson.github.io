@@ -1,0 +1,62 @@
+[
+  {
+    "scenario": "duplicate-delivery",
+    "preserved": null,
+    "active": 20
+  },
+  {
+    "scenario": "late-update",
+    "preserved": null,
+    "active": 20
+  },
+  {
+    "scenario": "deleted-records",
+    "preserved": null,
+    "active": 19
+  },
+  {
+    "scenario": "additive-schema",
+    "preserved": null,
+    "active": 20
+  },
+  {
+    "scenario": "breaking-schema",
+    "preserved": true,
+    "active": 20
+  },
+  {
+    "scenario": "partial-write",
+    "preserved": true,
+    "active": 20
+  },
+  {
+    "scenario": "interrupted",
+    "preserved": true,
+    "active": 20
+  },
+  {
+    "scenario": "missing-partition",
+    "preserved": true,
+    "active": 20
+  },
+  {
+    "scenario": "historical-backfill",
+    "preserved": null,
+    "active": 20
+  },
+  {
+    "scenario": "corrupt-input",
+    "preserved": true,
+    "active": 20
+  },
+  {
+    "scenario": "small-files",
+    "preserved": null,
+    "active": 20
+  },
+  {
+    "scenario": "incorrect-aggregation",
+    "preserved": true,
+    "active": 20
+  }
+]

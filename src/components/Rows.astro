@@ -1,0 +1,9 @@
+---
+import {projects,gh} from '../library';
+const {count=projects.length}=Astro.props;
+---
+{projects.slice(0,count).map(([repo,name,category,summary,detail])=><article class="row">
+<span class="label">{category}</span>
+<div><h3>{name}</h3><p>{summary}</p></div>
+<div class="links"><a href={detail}>Explore {name} →</a><a href={gh+'/'+repo}>Source ↗</a></div>
+</article>)}

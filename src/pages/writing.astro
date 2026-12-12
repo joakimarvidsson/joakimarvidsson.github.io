@@ -1,0 +1,8 @@
+---
+import Site from '../layouts/Site.astro';
+import {articles} from '../library';
+---
+<Site title="Writing" description="Research reports and engineering case studies by Joakim Arvidsson.">
+<div class="intro"><span class="label">Technical writing</span><h1>Research and field notes</h1><a href="/rss.xml">Subscribe via RSS</a></div>
+{articles.map(([tag,title,summary,url])=><article class="row"><span class="label">{tag}</span><div><h2>{title}</h2><p>{summary}</p></div><a href={url} aria-label={'Read '+title}>Read article ↗</a></article>)}
+</Site>

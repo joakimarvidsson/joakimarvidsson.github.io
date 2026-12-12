@@ -1,0 +1,137 @@
+[
+  {
+    "name": "Subway",
+    "slug": "subway",
+    "n": 1115,
+    "rate": "7.4",
+    "low": "6.0",
+    "high": "9.1",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "Anytime Fitness",
+    "slug": "anytime-fitness",
+    "n": 723,
+    "rate": "10.8",
+    "low": "8.7",
+    "high": "13.3",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "The UPS Store",
+    "slug": "the-ups-store",
+    "n": 672,
+    "rate": "0.3",
+    "low": "0.1",
+    "high": "1.1",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "Jimmy John's",
+    "slug": "jimmy-johns",
+    "n": 601,
+    "rate": "6.5",
+    "low": "4.8",
+    "high": "8.7",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "Quality Inn",
+    "slug": "quality-inn",
+    "n": 559,
+    "rate": "1.6",
+    "low": "0.8",
+    "high": "3.0",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "Sport Clips",
+    "slug": "sport-clips",
+    "n": 496,
+    "rate": "5.8",
+    "low": "4.1",
+    "high": "8.3",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "Days Inn",
+    "slug": "days-inn",
+    "n": 443,
+    "rate": "1.6",
+    "low": "0.8",
+    "high": "3.2",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "Firehouse Subs",
+    "slug": "firehouse-subs",
+    "n": 430,
+    "rate": "7.7",
+    "low": "5.5",
+    "high": "10.6",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "Super 8",
+    "slug": "super-8",
+    "n": 425,
+    "rate": "1.4",
+    "low": "0.6",
+    "high": "3.0",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "Dairy Queen",
+    "slug": "dairy-queen",
+    "n": 389,
+    "rate": "1.0",
+    "low": "0.4",
+    "high": "2.6",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "The Goddard School",
+    "slug": "the-goddard-school",
+    "n": 386,
+    "rate": "1.3",
+    "low": "0.6",
+    "high": "3.0",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "Ameriprise Financial",
+    "slug": "ameriprise-financial",
+    "n": 385,
+    "rate": "0.3",
+    "low": "0.0",
+    "high": "1.5",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "Ace Hardware",
+    "slug": "ace-hardware",
+    "n": 381,
+    "rate": "4.2",
+    "low": "2.6",
+    "high": "6.7",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "Orange Theory Fitness",
+    "slug": "orange-theory-fitness",
+    "n": 373,
+    "rate": "1.3",
+    "low": "0.6",
+    "high": "3.1",
+    "asof": "2026-09-30"
+  },
+  {
+    "name": "Little Caesars",
+    "slug": "little-caesars",
+    "n": 351,
+    "rate": "6.3",
+    "low": "4.2",
+    "high": "9.3",
+    "asof": "2026-09-30"
+  }
+]

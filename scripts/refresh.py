@@ -1,0 +1,96 @@
+"""Refresh reviewed aggregate extracts from pinned, local Git checkouts."""
+
+import csv
+import io
+import json
+import re
+import statistics
+import subprocess
+from pathlib import Path
+
+out = Path("public/data")
+out.mkdir(exist_ok=True)
+pins = {
+    "franchise-loan-stats": "452887b",
+    "temporal-ml-lab": "5cf1f83",
+    "pipelinebench": "dcb8571",
+    "lakehouse-reliability-lab": "981bd2b",
+}
+
+
+def read(repo, path):
+    return subprocess.check_output(
+        ["git", "-C", "../" + repo, "show", pins[repo] + ":" + path]
+    )
+
+
+def save(name, obj):
+    (out / (name + ".json")).write_text(
+        json.dumps(obj, indent=2, allow_nan=False) + "\n"
+    )
+
+
+save("sources", pins)
+fls = "franchise-loan-stats"
+Path("public/search.png").write_bytes(read(fls, "docs/home.png"))
+stream = io.StringIO(read(fls, "data/published/brands.csv").decode())
+table = list(csv.DictReader(stream))
+n = "seasoned_fy2012_2021_disbursed_loans"
+save(
+    "brands",
+    [
+        {
+            "name": r["brand"],
+            "slug": r["slug"],
+            "n": int(r[n]),
+            "rate": r["seasoned_charge_off_rate_pct"],
+            "low": r["rate_ci95_low_pct"],
+            "high": r["rate_ci95_high_pct"],
+            "asof": r["data_as_of"],
+        }
+        for r in sorted(table, key=lambda row: int(row[n]), reverse=True)[:15]
+    ],
+)
+rows = json.loads(read("temporal-ml-lab", "results.json"))
+save(
+    "cohorts",
+    [
+        {
+            key: r[key]
+            for key in ("year", "model", "n", "predicted", "observed", "brier")
+        }
+        for r in rows
+        if r["experiment"] in (3, 4)
+    ],
+)
+doc = read("pipelinebench", "docs/baselines.md").decode()
+smoke = re.findall(r"^\| `(\w+)` \| (\d+) \| ([\d.]+) s \|", doc, re.MULTILINE)
+assert len(smoke) == 3
+save("smoke", [{"task": t, "checks": int(n), "seconds": float(s)} for t, n, s in smoke])
+lab = "lakehouse-reliability-lab"
+drills = json.loads(read(lab, "reports/drills.json"))["drills"]
+save(
+    "drills",
+    [
+        {
+            "scenario": d["scenario"],
+            "preserved": d["previous_preserved"],
+            "active": d["metrics"]["active"],
+        }
+        for d in drills
+    ],
+)
+trials = json.loads(read(lab, "reports/benchmark.json"))["trials"]
+save(
+    "performance",
+    [
+        {
+            "rows": count,
+            "mode": mode,
+            "seconds": statistics.median(
+                t["seconds"] for t in trials if t["rows"] == count and t["mode"] == mode
+            ),
+        }
+        for count, mode in sorted({(t["rows"], t["mode"]) for t in trials})
+    ],
+)

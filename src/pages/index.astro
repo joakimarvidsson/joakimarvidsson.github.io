@@ -1,0 +1,31 @@
+---
+import Site from '../layouts/Site.astro';
+import Rows from '../components/Rows.astro';
+import data from '../../public/data/cohorts.json';
+const years=data.filter(d=>d.model==='expanding');
+const coords=(key:'predicted'|'observed')=>years.map((d,i)=>[60+95*i,210-3300*d[key]]);
+---
+<Site description="Joakim Arvidsson, senior data engineer in Brisbane. Open experiments in AI agent evaluation, applied machine learning and reliable data platforms.">
+<section class="hero">
+<div>
+<div class="label">Senior data engineer · Brisbane, AU</div>
+<h1>Joakim<br/><em>Arvidsson</em></h1>
+<p class="lead">I build data platforms and test what happens when AI agents, predictive models and real-world data disagree.</p>
+<div class="links"><a class="button" href="/projects/">Explore projects →</a><a href="/research/">Read the research</a></div>
+</div>
+<article class="panel">
+<div class="label">Field notes / 01 &nbsp; · &nbsp; Applied ML</div>
+<h2>Better scores, persistent overprediction.</h2>
+<div class="legend"><span>━ &nbsp;Tree forecast</span><span>┄ &nbsp;Observed rate</span></div>
+<svg viewBox="0 0 465 255" role="img" aria-label="Mean three-year charge-off forecasts exceeded observed rates in all five disbursement cohorts from 2014 to 2018.">
+{[0,1,2,3,4,5].map(v=><g><path d={'M50 '+(210-33*v)+'h400'} stroke="#44616b"/><text fill="#d1e0e1" x="4" y={215-33*v} font-size="15">{v}%</text></g>)}
+{years.map((d,i)=><text fill="#d1e0e1" x={60+95*i} y="237" font-size="15" text-anchor="middle">{d.year}</text>)}
+{([ 'predicted','observed'] as const).map((k,j)=><g stroke={j?'#95efbf':'#ffae81'}><polyline points={coords(k).map(p=>p.join(',')).join(' ')} fill="none" stroke-width="3" stroke-dasharray={j?'7 4':'none'}/>{coords(k).map(([x,y])=><circle cx={x} cy={y} r="4" fill="#112f39" stroke-width="3"/>)}</g>)}
+</svg>
+<p>For the 2018 cohort, the model forecast a 4.68% charge-off rate within three years. The observed rate was 1.74%.</p>
+<a href="/research/#cohorts">Compare training windows →</a>
+</article>
+</section>
+<div class="split"><h2>Selected work</h2><a href="/projects/">All projects →</a></div>
+<Rows count={3}/>
+</Site>

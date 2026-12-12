@@ -1,0 +1,43 @@
+import { readFileSync, existsSync } from "node:fs";
+import { strict as assert } from "node:assert";
+const load = (path) => readFileSync("dist/" + path, "utf8");
+const pages = [
+  "",
+  "projects/",
+  "products/",
+  "research/",
+  "about/",
+  "writing/",
+  "contact/",
+];
+let checked = 0;
+for (const page of pages) {
+  const html = load(page + "index.html");
+  assert.equal((html.match(/<h1\b/g) || []).length, 1);
+  assert(
+    html.includes('rel="canonical"') && html.includes('property="og:image"'),
+  );
+  for (const [, target] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
+    if (target.startsWith("https://")) continue;
+    const [path, hash] = target.split("#");
+    const route = path.slice(1) || (!path ? page : "");
+    const file = !route || route.endsWith("/") ? route + "index.html" : route;
+    assert(existsSync("dist/" + file), target);
+    if (hash) assert(load(file).includes('id="' + hash + '"'), target);
+    checked++;
+  }
+}
+assert(load("rss.xml").includes("<item>"));
+assert(load("sitemap-index.xml").includes("sitemap-0.xml"));
+assert(load("cover.png").length > 1000);
+for (const [key, n] of [
+  ["cohorts", 20],
+  ["brands", 15],
+  ["drills", 12],
+  ["smoke", 3],
+])
+  assert.equal(JSON.parse(load("data/" + key + ".json")).length, n);
+assert(!load("research/index.html").includes("undefined"));
+console.log(
+  pages.length + " pages and " + checked + " internal references checked.",
+);

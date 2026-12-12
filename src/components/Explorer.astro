@@ -1,0 +1,23 @@
+---
+interface Props {
+ id:string; label:string; title:string; choices:{key:string;text:string;body:string;url?:string}[];
+}
+const {id,label,title,choices}=Astro.props;
+---
+<div class="panel" data-explorer>
+<div class="label">{label}</div>
+<label for={id}>{title}</label>
+<select id={id}>{choices.map(({key,text})=><option value={key}>{text}</option>)}</select>
+<div class="result" aria-live="polite">
+{choices.map(({body,url},i)=><div class="reading" hidden={i!==0}>{body}{url&&<p><a href={url}>Open source page ↗</a></p>}</div>)}
+</div>
+<noscript>Enable JavaScript to change this selection, or follow the source links for all results.</noscript>
+</div>
+<script>
+for(const block of document.querySelectorAll('[data-explorer]')){
+ const select=block.querySelector('select')!;
+ const show=()=>block.querySelectorAll<HTMLElement>('.reading').forEach((row,i)=>row.hidden=i!==select.selectedIndex);
+ select.addEventListener('change',show);
+ show();
+}
+</script>
