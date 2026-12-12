@@ -1,0 +1,38 @@
+[
+  {
+    "task": "cents",
+    "category": "truncation",
+    "reason": "Truncating a binary fraction can lose one cent.",
+    "seconds": 12.644
+  },
+  {
+    "task": "cutoff",
+    "category": "temporal leakage",
+    "reason": "The prediction boundary excludes simultaneous observations.",
+    "seconds": 4.255
+  },
+  {
+    "task": "duplicates",
+    "category": "duplicate keys",
+    "reason": "The input may repeat identifiers.",
+    "seconds": 10.17
+  },
+  {
+    "task": "nulls",
+    "category": "silent null loss",
+    "reason": "A zero passes a null check but fails a truth test.",
+    "seconds": 4.388
+  },
+  {
+    "task": "order",
+    "category": "stale revision",
+    "reason": "Arrival order differs from version order.",
+    "seconds": 14.609
+  },
+  {
+    "task": "partitions",
+    "category": "partition gap",
+    "reason": "The final expected partition is inclusive.",
+    "seconds": 1.772
+  }
+]

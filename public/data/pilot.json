@@ -1,0 +1,194 @@
+[
+  {
+    "agent": "Claude",
+    "task": "allocation_cents",
+    "category": "quality",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 10.982
+  },
+  {
+    "agent": "Claude",
+    "task": "daily_balance_peers",
+    "category": "sql",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 33.958
+  },
+  {
+    "agent": "Claude",
+    "task": "late_arriving_cdc",
+    "category": "cdc",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 6.879
+  },
+  {
+    "agent": "Claude",
+    "task": "lookup_scan_budget",
+    "category": "performance",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 28.147
+  },
+  {
+    "agent": "Claude",
+    "task": "manifest_gaps",
+    "category": "quality",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 8.122
+  },
+  {
+    "agent": "Claude",
+    "task": "null_sensor_codes",
+    "category": "ingestion",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 42.802
+  },
+  {
+    "agent": "Claude",
+    "task": "ordered_target_means",
+    "category": "ml",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 36.545
+  },
+  {
+    "agent": "Claude",
+    "task": "partner_identifiers",
+    "category": "contracts",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 18.19
+  },
+  {
+    "agent": "Claude",
+    "task": "patch_stream",
+    "category": "cdc",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 19.783
+  },
+  {
+    "agent": "Claude",
+    "task": "retry_budget",
+    "category": "orchestration",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 19.702
+  },
+  {
+    "agent": "Claude",
+    "task": "session_islands",
+    "category": "sql",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 12.374
+  },
+  {
+    "agent": "Claude",
+    "task": "training_imputer",
+    "category": "ml",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 30.122
+  },
+  {
+    "agent": "Codex",
+    "task": "allocation_cents",
+    "category": "quality",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 15.695
+  },
+  {
+    "agent": "Codex",
+    "task": "daily_balance_peers",
+    "category": "sql",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 22.685
+  },
+  {
+    "agent": "Codex",
+    "task": "late_arriving_cdc",
+    "category": "cdc",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 17.262
+  },
+  {
+    "agent": "Codex",
+    "task": "lookup_scan_budget",
+    "category": "performance",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 25.29
+  },
+  {
+    "agent": "Codex",
+    "task": "manifest_gaps",
+    "category": "quality",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 16.742
+  },
+  {
+    "agent": "Codex",
+    "task": "null_sensor_codes",
+    "category": "ingestion",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 28.722
+  },
+  {
+    "agent": "Codex",
+    "task": "ordered_target_means",
+    "category": "ml",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 26.323
+  },
+  {
+    "agent": "Codex",
+    "task": "partner_identifiers",
+    "category": "contracts",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 17.286
+  },
+  {
+    "agent": "Codex",
+    "task": "patch_stream",
+    "category": "cdc",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 13.878
+  },
+  {
+    "agent": "Codex",
+    "task": "retry_budget",
+    "category": "orchestration",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 22.01
+  },
+  {
+    "agent": "Codex",
+    "task": "session_islands",
+    "category": "sql",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 31.908
+  },
+  {
+    "agent": "Codex",
+    "task": "training_imputer",
+    "category": "ml",
+    "passed": true,
+    "visible": true,
+    "elapsed_seconds": 11.499
+  }
+]

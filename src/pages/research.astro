@@ -2,12 +2,21 @@
 import Site from '../layouts/Site.astro';
 import Explorer from '../components/Explorer.astro';
 import {gh} from '../library';
-import smoke from '../../public/data/smoke.json';
+import pilot from '../../public/data/pilot.json';
+import traces from '../../public/data/traces.json';
 import cohorts from '../../public/data/cohorts.json';
 import drills from '../../public/data/drills.json';
 import performance from '../../public/data/performance.json';
 const pct=(v:number)=>(v*100).toFixed(2)+'%';
-const labels:Record<string,string>={late_arriving_cdc:'Change data capture',point_in_time_features:'Temporal features',silent_unit_drift:'Unit contracts'};
+const labels:Record<string,string>={quality:'Data quality',sql:'SQL',cdc:'Change data capture',performance:'Performance',ingestion:'Ingestion',ml:'Machine learning',contracts:'Data contracts',orchestration:'Orchestration'};
+const breakdown=Object.entries(labels).map(([key,text])=>{
+ const summary=['Claude','Codex'].map(agent=>{
+   const cases=pilot.filter(d=>d.agent===agent&&d.category===key);
+   const duration=cases.reduce((total,d)=>total+d.elapsed_seconds,0)/cases.length;
+   return agent+' passed '+cases.filter(d=>d.passed).length+' of '+cases.length+' tasks. Mean generation time '+duration.toFixed(1)+' s.';
+ });
+ return {key,text,body:summary.join(' ')};
+});
 const notes:Record<string,string>={
  'duplicate-delivery':'Forty deliveries resolve to twenty accounts after deduplication.',
  'late-update':'Version 3 survives a late version 2.',
@@ -27,17 +36,13 @@ const sizes=[...new Set(performance.map(r=>r.rows))];
 <Site title="Research" description="Interactive results for pipeline repair, probability calibration and twelve controlled lakehouse failures.">
 <div class="intro"><span class="label">Reproducible experiments</span><h1>Research</h1><p class="lead">Change a cohort, a task or a failure mode to inspect the recorded result. These examples use published snapshots and run in your browser.</p><div class="links"><a href="#benchmark">AI agents</a><a href="#cohorts">Machine learning</a><a href="#recovery">Data platforms</a></div></div>
 <section class="pair" id="benchmark">
-<div><span class="label">01 / PipelineBench</span><h2>What did the agent actually fix?</h2><p>In a single v0.2 smoke run, Codex passed additional checks on three tasks. Each category contains one example. Validation times exclude the time spent writing code. This sample is too small to compare models.</p>
-<div class="links"><a href={gh+'/pipelinebench/blob/dcb8571/docs/baselines.md'}>Run notes ↗</a><a href="/data/smoke.json">Task data</a></div></div>
-<Explorer id="task" label="Evaluation / v0.2" title="Task category" choices={smoke.map(r=>({key:r.task,text:labels[r.task],body:'1 of 1 tasks passed. All '+r.checks+' checks passed in '+r.seconds.toFixed(3)+' seconds.'}))}/>
+<div><span class="label">01 / PipelineBench</span><h2>What did the agents actually fix?</h2><p>Claude and Codex each passed all 12 pilot tasks on the first submitted repair, including independent checks. One Codex run hit a quota limit before submission and was restarted. This small sample cannot distinguish the tools or establish reliability across the 36-task suite.</p>
+<div class="links"><a href="https://joakimarvidsson.github.io/pipelinebench/">Leaderboard →</a><a href={gh+'/pipelinebench/blob/main/docs/pilot.md'}>Method ↗</a><a href="/data/pilot.json">Task data</a></div></div>
+<Explorer id="task" label="Matched pilot / v0.3" title="Task category" choices={breakdown}/>
 </section>
 <section class="pair" id="trace">
-<div><span class="label">02 / Repair walkthrough</span><h2>Can a stale update undo a deletion?</h2><p>Follow the documented reference repair for late arrivals. The baseline run and this reference walkthrough are separate artifacts. Each step is recorded, with no live model call.</p><a href={gh+'/pipelinebench/blob/dcb8571/docs/demo.md'}>Terminal transcript ↗</a></div>
-<Explorer id="step" label="Reference repair / CDC" title="Validation stage" choices={[
- {key:'fail',text:'01 · Observe failure',body:'FAIL in 0.231 seconds. The starter treats arrival order as version order, so a delayed event can overwrite a newer record.'},
- {key:'repair',text:'02 · Change the checkpoint',body:'The reference carries the greatest version and offset into the next batch, keeping the checkpoint even for deletions.'},
- {key:'pass',text:'03 · Replay validation',body:'PASS in 0.253 seconds. A batch-only sort would still lose information between batches.'}
-]}/>
+<div><span class="label">02 / Agentic Data Engineer</span><h2>When does a repair reach review?</h2><p>Inspect six synthetic examples from a deterministic rules engine. Each starts with a failing check. The engine tests the replacement in isolation and leaves the final decision to a reviewer. These records demonstrate the workflow without estimating model quality.</p><div class="links"><a href={gh+'/agentic-data-engineer/blob/f66e70e/reports/comparison.md'}>All three modes ↗</a><a href="/data/traces.json">Trace data</a></div></div>
+<Explorer id="step" label="Recorded trace / retry mode" title="Failure type" choices={traces.map(r=>({key:r.task,text:r.category,body:'Baseline failed. '+r.reason+' The first proposed change passed its public check in '+r.seconds.toFixed(2)+' s. Human review required.',url:gh+'/agentic-data-engineer/tree/f66e70e/examples/'+r.task}))}/>
 </section>
 <section class="pair" id="cohorts">
 <div><span class="label">03 / Temporal ML Lab</span><h2>When does old data hurt?</h2><p>The rolling model uses four mature cohorts. The expanding model keeps all eligible years. Shorter history improved Brier loss in four years and hurt in 2014. Lower loss is better.</p><div class="links"><a href={gh+'/temporal-ml-lab/blob/main/research.md'}>Six studies ↗</a><a href="/data/cohorts.json">Annual data</a></div></div>

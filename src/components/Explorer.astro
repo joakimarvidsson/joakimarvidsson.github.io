@@ -9,7 +9,7 @@ const {id,label,title,choices}=Astro.props;
 <label for={id}>{title}</label>
 <select id={id}>{choices.map(({key,text})=><option value={key}>{text}</option>)}</select>
 <div class="result" aria-live="polite">
-{choices.map(({body,url},i)=><div class="reading" hidden={i!==0}>{body}{url&&<p><a href={url}>Open source page ↗</a></p>}</div>)}
+{choices.map(({body,url,text},i)=><div class="reading" hidden={i!==0}>{body}{url&&<p><a href={url} aria-label={'Open source page for '+text}>Open source page ↗</a></p>}</div>)}
 </div>
 <noscript>Enable JavaScript to change this selection, or follow the source links for all results.</noscript>
 </div>

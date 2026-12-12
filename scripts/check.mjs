@@ -34,10 +34,16 @@ for (const [key, n] of [
   ["cohorts", 20],
   ["brands", 15],
   ["drills", 12],
-  ["smoke", 3],
+  ["pilot", 24],
+  ["traces", 6],
 ])
   assert.equal(JSON.parse(load("data/" + key + ".json")).length, n);
 assert(!load("research/index.html").includes("undefined"));
 console.log(
   pages.length + " pages and " + checked + " internal references checked.",
 );
+const projectNames = [
+  ...load("projects/index.html").matchAll(/aria-label="Source for ([^"]+)"/g),
+].map((m) => m[1]);
+assert.equal(projectNames.length, 6);
+assert.equal(new Set(projectNames).size, 6);

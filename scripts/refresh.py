@@ -3,7 +3,6 @@
 import csv
 import io
 import json
-import re
 import statistics
 import subprocess
 from pathlib import Path
@@ -13,7 +12,8 @@ out.mkdir(exist_ok=True)
 pins = {
     "franchise-loan-stats": "452887b",
     "temporal-ml-lab": "5cf1f83",
-    "pipelinebench": "dcb8571",
+    "pipelinebench": "2d56f8d",
+    "agentic-data-engineer": "f66e70e",
     "lakehouse-reliability-lab": "981bd2b",
 }
 
@@ -63,10 +63,48 @@ save(
         if r["experiment"] in (3, 4)
     ],
 )
-doc = read("pipelinebench", "docs/baselines.md").decode()
-smoke = re.findall(r"^\| `(\w+)` \| (\d+) \| ([\d.]+) s \|", doc, re.MULTILINE)
-assert len(smoke) == 3
-save("smoke", [{"task": t, "checks": int(n), "seconds": float(s)} for t, n, s in smoke])
+pilot = json.loads(read("pipelinebench", "leaderboard/pilot.json"))
+assert len(pilot) == 24 and all(
+    r["passed"] and r["visible"] and r["retries"] == 0 for r in pilot
+)
+save(
+    "pilot",
+    [
+        {
+            k: r[k]
+            for k in (
+                "agent",
+                "task",
+                "category",
+                "passed",
+                "visible",
+                "elapsed_seconds",
+            )
+        }
+        for r in pilot
+    ],
+)
+demo = json.loads(read("agentic-data-engineer", "reports/demo.json"))
+assert demo["provider"] == "rules"
+traces = [r for r in demo["trials"] if r["mode"] == "retry"]
+assert len(traces) == 6 and all(
+    not r["baseline_pass"]
+    and r["checks"][0]["passed"]
+    and r["status"] == "review required"
+    for r in traces
+)
+save(
+    "traces",
+    [
+        {
+            "task": r["task"],
+            "category": r["category"],
+            "reason": r["reason"],
+            "seconds": r["checks"][0]["seconds"],
+        }
+        for r in traces
+    ],
+)
 lab = "lakehouse-reliability-lab"
 drills = json.loads(read(lab, "reports/drills.json"))["drills"]
 save(

@@ -1,7 +1,7 @@
 export const gh = "https://github.com/joakimarvidsson";
 export const kaggle = "https://www.kaggle.com/joebeachcapital";
 export const linkedin = "https://www.linkedin.com/in/joakim-arvidsson-7a2ab8";
-export const projects = [
+export const projects: [string, string, string, string, string][] = [
   [
     "pipelinebench",
     "PipelineBench",
@@ -31,25 +31,31 @@ export const projects = [
     "/research/#recovery",
   ],
   [
+    "agentic-data-engineer",
+    "Agentic Data Engineer",
+    "Repair tooling",
+    "Inspect a proposed change and its validation trace before deciding whether to apply the patch.",
+    "/research/#trace",
+  ],
+  [
     "repo-radar",
     "repo-radar",
     "Developer tools",
     "Find duplicate repositories and prepare a ranked handoff for a coding agent.",
     gh + "/repo-radar/blob/main/examples/agent_handoff.md",
   ],
-  [
-    "aws-ndis-data-pipeline",
-    "AWS NDIS Pipeline",
-    "Reference implementation",
-    "Validate public aggregates locally and inspect Terraform and Spark examples.",
-    gh + "/aws-ndis-data-pipeline#readme",
-  ],
 ];
-export const articles = [
+export const articles: [string, string, string, string][] = [
+  [
+    "Evaluation",
+    "Can AI coding agents reliably repair data pipelines?",
+    "Two coding tools solved the same twelve tasks. Why the result leaves a question about generalization.",
+    gh + "/pipelinebench/blob/main/docs/pilot.md",
+  ],
   [
     "Research",
     "When better models make worse decisions",
-    "How a tree beat an average in five years and still forecast more than twice the observed rate.",
+    "How a tree beat an average in five years and still forecast more than twice the observed rate in 2018.",
     gh + "/temporal-ml-lab/blob/main/research.md",
   ],
   [
