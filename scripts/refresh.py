@@ -10,13 +10,13 @@ from pathlib import Path
 out = Path("public/data")
 out.mkdir(exist_ok=True)
 pins = {
-    "lakehouse-cost-audit": "3e8a867",
+    "lakehouse-cost-audit": "890042b",
     "numerai-unity-eda": "579c7a3",
     "franchise-loan-stats": "452887b",
-    "temporal-ml-lab": "5cf1f83",
+    "temporal-ml-lab": "d3f6a23",
     "pipelinebench": "2d56f8d",
     "agentic-data-engineer": "f66e70e",
-    "lakehouse-reliability-lab": "981bd2b",
+    "lakehouse-reliability-lab": "6c8f1ff",
 }
 
 
@@ -154,3 +154,11 @@ save("finops", [
     {k:row[k] for k in ("rule","run","evidence","disposition","low","high","currency","counterfactual","validation","rollback")}
     for row in audit["findings"]
 ])
+
+demo=json.loads(read('lakehouse-reliability-lab','reports/observability.json'))
+save('episodes',sorted(demo['episodes'],key=lambda e:e['scenario']!='balance-spike'))
+research=json.loads(read('temporal-ml-lab','reports/regimes.json'))
+assert research['source']=='Synthetic only'
+save('regimes',[r for r in research['contrasts'] if r['contrast']=='fast_minus_slow'])
+# Fixed amounts reconciled to the public performance_demo fixture.
+save('workloads',dict(synthetic=True,inference=[400,440,420,800],sql=[200,210,220,230]))

@@ -5,6 +5,7 @@ const pages = [
   "",
   "projects/",
   "products/",
+  "lab/",
   "research/",
   "about/",
   "writing/",
@@ -36,6 +37,8 @@ for (const [key, n] of [
   ["drills", 12],
   ["pilot", 24],
   ["unity", 2],
+  ["episodes", 9],
+  ["regimes", 3],
   ["finops", 9],
   ["traces", 6],
 ])

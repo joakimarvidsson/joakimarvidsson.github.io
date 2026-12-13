@@ -1,0 +1,29 @@
+[
+  {
+    "horizon": 1,
+    "contrast": "fast_minus_slow",
+    "estimate_low_high": [
+      0.077882,
+      0.075773,
+      0.080018
+    ]
+  },
+  {
+    "horizon": 4,
+    "contrast": "fast_minus_slow",
+    "estimate_low_high": [
+      0.103823,
+      0.10109,
+      0.106663
+    ]
+  },
+  {
+    "horizon": 12,
+    "contrast": "fast_minus_slow",
+    "estimate_low_high": [
+      0.079965,
+      0.076758,
+      0.08315
+    ]
+  }
+]

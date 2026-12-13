@@ -1,0 +1,67 @@
+---
+import Site from '../layouts/Site.astro';
+import Explorer from '../components/Explorer.astro';
+import bills from '../../public/data/workloads.json';
+import episodes from '../../public/data/episodes.json';
+import shifts from '../../public/data/regimes.json';
+---
+<Site title="Lab" description="Try synthetic billing, data incidents and model drift in the browser.">
+<div class="intro"><span class="label">Interactive lab / Synthetic data</span><h1>Put a decision to the test</h1><p class="lead">Change a cost assumption, replay a delivery failure or compare training schedules. The examples run locally in your browser.</p></div>
+<section id="cost" class="pair"><div><span class="label">01 / Workload economics</span><h2>What if usage falls?</h2>
+<p>The scenario keeps prices constant and applies your reduction to the latest monthly list cost. It cannot establish actual savings or service quality.</p>
+<p><a href="/data/workloads.json" download>Download the example</a> and change the four monthly USD amounts for either workload. Use synthetic values only. Files are read in this tab and never sent to a server.</p>
+<a href="https://github.com/joakimarvidsson/lakehouse-cost-audit/blob/v0.2.0/docs/workloads.md">Inspect assumptions ↗</a></div>
+<div class="panel"><label for="file">Import synthetic JSON · 8 KB maximum</label>
+<input id="file" type="file" accept=".json,application/json"/>
+<label for="workload">Workload</label><select id="workload"><option value="inference">Inference</option><option value="sql">SQL reporting</option></select>
+<label for="reduction">Usage reduction <output id="fraction">10%</output></label>
+<input type="range" id="reduction" min="0" max="50" step="1" value="10"/>
+<div class="result" aria-live="polite"><strong id="scenario"></strong><p id="history"></p><p id="message"></p></div>
+<button type="button" id="restore">Restore example</button></div></section>
+<section class="pair" id="observe"><div><span class="label">02 / Observability</span><h2>Would you publish this delivery?</h2>
+<p>Replay a recorded fault or control from the same twenty-account ledger. A statistical check looks for unusual changes against peers. A uniform shift can escape it. Inspect the response before revealing the outcome.</p>
+<a href="https://github.com/joakimarvidsson/lakehouse-reliability-lab/blob/v1.1.0/docs/observability.md">Read the detector design ↗</a></div>
+<div class="panel"><label for="fault">Replay scenario</label><select id="fault">{episodes.map((e,i)=><option value={i}>{e.scenario.replaceAll('-',' ')}</option>)}</select>
+<div class="result" aria-live="polite"><p id="diagnosis"></p><p id="decision"></p></div>
+<button type="button" id="reveal">Show recovery</button></div></section>
+<section id="regimes" class="pair"><div><span class="label">03 / Forecast stability</span><h2>How quickly does a model go stale?</h2><p>Across 48 simulated paths, a factor changes direction while its target is still maturing. Compare the mean rank correlation under two refit schedules. Each interval describes the paired difference across paths.</p><a href="https://github.com/joakimarvidsson/temporal-ml-lab/blob/d3f6a23/REGIMES.md">Study protocol ↗</a></div>
+<Explorer id="horizon" label="Synthetic paths / 95% interval" title="Forecast horizon" choices={shifts.map(s=>({key:String(s.horizon),text:s.horizon+' simulated periods',body:'Refitting every period versus every twelve periods changes mean rank correlation by '+s.estimate_low_high[0].toFixed(4)+'. Paired interval '+s.estimate_low_high[1].toFixed(4)+' to '+s.estimate_low_high[2].toFixed(4)+'.'}))}/></section>
+</Site>
+<style>
+input{display:block;width:100%;max-width:100%;margin:12px 0 24px;accent-color:var(--mint)}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}strong{font-size:1.4rem;color:var(--mint)}.panel{min-width:0}
+</style>
+<script define:vars={{bills,episodes}}>
+const get=id=>document.getElementById(id);
+let data=bills,epoch=0;
+const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'});
+function update(){
+ const values=data[get('workload').value];
+ const median=[...values.slice(0,3)].sort((a,b)=>a-b)[1];
+ const rate=Number(get('reduction').value);
+ get('fraction').textContent=rate+'%';
+ get('scenario').textContent=usd.format(values[3])+' → '+usd.format(values[3]*(100-rate)/100);
+ get('history').textContent='Three-month median '+usd.format(median)+'. '+(values[3]>median*1.5?'Spend alert. Check volume and prices.':'Below or at the alert threshold.');
+}
+get('workload').onchange=update;get('reduction').oninput=update;
+get('restore').onclick=()=>{epoch++;data=bills;get('file').value='';get('workload').value='inference';get('reduction').value=10;get('message').textContent='Example restored.';update()};
+get('file').onchange=async()=>{
+ const file=get('file').files[0],version=++epoch;
+ if(!file)return;
+ try{
+  if(file.size>8192)throw Error();
+  const value=JSON.parse(await file.text());
+  if(version!==epoch)return;
+  if(value.synthetic!==true||Object.keys(value).length!==3||!['inference','sql'].every(k=>Array.isArray(value[k])&&value[k].length===4&&value[k].every(v=>Number.isFinite(v)&&v>=0&&v<=1e9)))throw Error();
+  data=value;get('message').textContent='Loaded synthetic values.';update();
+ }catch{if(version===epoch)get('message').textContent='File rejected. Use the example format with four nonnegative numbers per workload, up to one billion. Previous values retained.'}
+};
+function show(recovered){
+ const episode=episodes[Number(get('fault').value)],step=recovered?episode.after:episode.during;
+ get('diagnosis').textContent=step.diagnosis+'. '+step.evidence;
+ get('decision').textContent=step.recommendation+' Published parts: '+step.lineage.published_parts+' of '+step.lineage.expected_parts+'.';
+ get('reveal').textContent=recovered?'Show incident':'Show recovery';
+ get('reveal').setAttribute('aria-pressed',String(recovered));
+}
+get('fault').onchange=()=>show(false);get('reveal').onclick=()=>show(get('reveal').getAttribute('aria-pressed')!=='true');
+show(false);update();
+</script>

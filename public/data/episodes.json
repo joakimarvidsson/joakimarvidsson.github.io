@@ -1,0 +1,388 @@
+[
+  {
+    "after": {
+      "diagnosis": "No unpublished delivery",
+      "evidence": "Published rows and totals reconcile to all expected inputs.",
+      "impact": "No backlog in the local manifest.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 0,
+        "published_parts": 2
+      },
+      "metrics": {
+        "active": 20,
+        "balance_cents": 18490,
+        "keys": 20
+      },
+      "recommendation": "No action.",
+      "review_required": false,
+      "status": "current"
+    },
+    "control": false,
+    "during": {
+      "diagnosis": "Unusual balance changes",
+      "evidence": "1 of 20 paired updates exceed the robust cutoff. Median change 1 cents, MAD 0 cents.",
+      "impact": "The pending balance may be distorted even though rows satisfy the schema.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 1,
+        "published_parts": 1
+      },
+      "metrics": {
+        "candidate_active": 20,
+        "candidate_cents": 68490,
+        "outliers": 1,
+        "paired_updates": 20,
+        "published": {
+          "active": 20,
+          "balance_cents": 18470,
+          "keys": 20
+        }
+      },
+      "recommendation": "Check units and sample affected updates with the source owner. Reconcile a corrected delivery or document legitimate exceptions.",
+      "review_required": true,
+      "status": "review"
+    },
+    "scenario": "balance-spike"
+  },
+  {
+    "after": {
+      "diagnosis": "No unpublished delivery",
+      "evidence": "Published rows and totals reconcile to all expected inputs.",
+      "impact": "No backlog in the local manifest.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 0,
+        "published_parts": 2
+      },
+      "metrics": {
+        "active": 20,
+        "balance_cents": 18470,
+        "keys": 20
+      },
+      "recommendation": "No action.",
+      "review_required": false,
+      "status": "current"
+    },
+    "control": true,
+    "during": {
+      "diagnosis": "Unpublished delivery",
+      "evidence": "The input contract passes. Publication and final reconciliation are still pending.",
+      "impact": "The balance report does not include this delivery.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 1,
+        "published_parts": 1
+      },
+      "metrics": {
+        "candidate_active": 20,
+        "candidate_cents": 18470,
+        "outliers": null,
+        "paired_updates": 0,
+        "published": {
+          "active": 20,
+          "balance_cents": 18470,
+          "keys": 20
+        }
+      },
+      "recommendation": "Inspect the latest run before scheduling publication.",
+      "review_required": false,
+      "status": "pending"
+    },
+    "scenario": "duplicate-delivery"
+  },
+  {
+    "after": {
+      "diagnosis": "No unpublished delivery",
+      "evidence": "Published rows and totals reconcile to all expected inputs.",
+      "impact": "No backlog in the local manifest.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 0,
+        "published_parts": 2
+      },
+      "metrics": {
+        "active": 20,
+        "balance_cents": 18470,
+        "keys": 20
+      },
+      "recommendation": "No action.",
+      "review_required": false,
+      "status": "current"
+    },
+    "control": true,
+    "during": {
+      "diagnosis": "Unpublished delivery",
+      "evidence": "The input contract passes. Publication and final reconciliation are still pending.",
+      "impact": "The balance report does not include this delivery.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 1,
+        "published_parts": 1
+      },
+      "metrics": {
+        "candidate_active": 20,
+        "candidate_cents": 18470,
+        "outliers": null,
+        "paired_updates": 0,
+        "published": {
+          "active": 20,
+          "balance_cents": 18470,
+          "keys": 20
+        }
+      },
+      "recommendation": "Inspect the latest run before scheduling publication.",
+      "review_required": false,
+      "status": "pending"
+    },
+    "scenario": "older-revision"
+  },
+  {
+    "after": {
+      "diagnosis": "No unpublished delivery",
+      "evidence": "Published rows and totals reconcile to all expected inputs.",
+      "impact": "No backlog in the local manifest.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 0,
+        "published_parts": 2
+      },
+      "metrics": {
+        "active": 20,
+        "balance_cents": 18490,
+        "keys": 20
+      },
+      "recommendation": "No action.",
+      "review_required": false,
+      "status": "current"
+    },
+    "control": true,
+    "during": {
+      "diagnosis": "Unpublished delivery",
+      "evidence": "The input contract passes. Publication and final reconciliation are still pending.",
+      "impact": "The balance report does not include this delivery.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 1,
+        "published_parts": 1
+      },
+      "metrics": {
+        "candidate_active": 20,
+        "candidate_cents": 18490,
+        "outliers": 0,
+        "paired_updates": 20,
+        "published": {
+          "active": 20,
+          "balance_cents": 18470,
+          "keys": 20
+        }
+      },
+      "recommendation": "Inspect the latest run before scheduling publication.",
+      "review_required": false,
+      "status": "pending"
+    },
+    "scenario": "normal-batch"
+  },
+  {
+    "after": {
+      "diagnosis": "No unpublished delivery",
+      "evidence": "Published rows and totals reconcile to all expected inputs.",
+      "impact": "No backlog in the local manifest.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 0,
+        "published_parts": 2
+      },
+      "metrics": {
+        "active": 20,
+        "balance_cents": 1018490,
+        "keys": 20
+      },
+      "recommendation": "No action.",
+      "review_required": false,
+      "status": "current"
+    },
+    "control": true,
+    "during": {
+      "diagnosis": "Unpublished delivery",
+      "evidence": "The input contract passes. Publication and final reconciliation are still pending.",
+      "impact": "The balance report does not include this delivery.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 1,
+        "published_parts": 1
+      },
+      "metrics": {
+        "candidate_active": 20,
+        "candidate_cents": 1018490,
+        "outliers": 0,
+        "paired_updates": 20,
+        "published": {
+          "active": 20,
+          "balance_cents": 18470,
+          "keys": 20
+        }
+      },
+      "recommendation": "Inspect the latest run before scheduling publication.",
+      "review_required": false,
+      "status": "pending"
+    },
+    "scenario": "uniform-shift"
+  },
+  {
+    "after": {
+      "diagnosis": "No unpublished delivery",
+      "evidence": "Published rows and totals reconcile to all expected inputs.",
+      "impact": "No backlog in the local manifest.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 0,
+        "published_parts": 2
+      },
+      "metrics": {
+        "active": 20,
+        "balance_cents": 18490,
+        "keys": 20
+      },
+      "recommendation": "No action.",
+      "review_required": false,
+      "status": "current"
+    },
+    "control": false,
+    "during": {
+      "diagnosis": "Pending raw object unavailable",
+      "evidence": "The new partition is absent from the raw store.",
+      "impact": "The next account snapshot and balance report cannot advance.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 1,
+        "published_parts": 1
+      },
+      "metrics": {
+        "active": 20,
+        "balance_cents": 18470,
+        "keys": 20
+      },
+      "recommendation": "Restore the exact approved bytes and verify their digest before replay.",
+      "review_required": true,
+      "status": "blocked"
+    },
+    "scenario": "missing-partition"
+  },
+  {
+    "after": {
+      "diagnosis": "No unpublished delivery",
+      "evidence": "Published rows and totals reconcile to all expected inputs.",
+      "impact": "No backlog in the local manifest.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 0,
+        "published_parts": 2
+      },
+      "metrics": {
+        "active": 20,
+        "balance_cents": 18490,
+        "keys": 20
+      },
+      "recommendation": "No action.",
+      "review_required": false,
+      "status": "current"
+    },
+    "control": false,
+    "during": {
+      "diagnosis": "Pending input violates the data contract",
+      "evidence": "Breaking schema b9a90975f6b6b51e94573f2546a82ca222281cf00e6e378cc4c794586d05b159",
+      "impact": "The next account snapshot and balance report cannot advance.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 1,
+        "published_parts": 1
+      },
+      "metrics": {
+        "active": 20,
+        "balance_cents": 18470,
+        "keys": 20
+      },
+      "recommendation": "Review the producer schema and conflicting records before replay.",
+      "review_required": true,
+      "status": "blocked"
+    },
+    "scenario": "broken-schema"
+  },
+  {
+    "after": {
+      "diagnosis": "No unpublished delivery",
+      "evidence": "Published rows and totals reconcile to all expected inputs.",
+      "impact": "No backlog in the local manifest.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 0,
+        "published_parts": 2
+      },
+      "metrics": {
+        "active": 20,
+        "balance_cents": 18490,
+        "keys": 20
+      },
+      "recommendation": "No action.",
+      "review_required": false,
+      "status": "current"
+    },
+    "control": false,
+    "during": {
+      "diagnosis": "Pending input violates the data contract",
+      "evidence": "Conflicting event versions",
+      "impact": "The next account snapshot and balance report cannot advance.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 1,
+        "published_parts": 1
+      },
+      "metrics": {
+        "active": 20,
+        "balance_cents": 18470,
+        "keys": 20
+      },
+      "recommendation": "Review the producer schema and conflicting records before replay.",
+      "review_required": true,
+      "status": "blocked"
+    },
+    "scenario": "conflict"
+  },
+  {
+    "after": {
+      "diagnosis": "No unpublished delivery",
+      "evidence": "Published rows and totals reconcile to all expected inputs.",
+      "impact": "No backlog in the local manifest.",
+      "lineage": {
+        "expected_parts": 2,
+        "pending_count": 0,
+        "published_parts": 2
+      },
+      "metrics": {
+        "active": 20,
+        "balance_cents": 18490,
+        "keys": 20
+      },
+      "recommendation": "No action.",
+      "review_required": false,
+      "status": "current"
+    },
+    "control": false,
+    "during": {
+      "diagnosis": "Publication integrity failure",
+      "evidence": "The current snapshot could not be verified against its manifest and raw inputs.",
+      "impact": "Readers may see an invalid snapshot.",
+      "lineage": {
+        "expected_parts": null,
+        "pending_count": null,
+        "published_parts": null
+      },
+      "metrics": {},
+      "recommendation": "Pause consumers. Rebuild a separate root from trusted inputs and reconcile before switching.",
+      "review_required": true,
+      "status": "blocked"
+    },
+    "scenario": "damaged-snapshot"
+  }
+]
