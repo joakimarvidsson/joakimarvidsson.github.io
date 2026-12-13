@@ -49,3 +49,7 @@ const projectNames = [
 ].map((m) => m[1]);
 assert.equal(projectNames.length, 8);
 assert.equal(new Set(projectNames).size, 8);
+const findings = JSON.parse(load("data/finops.json"));
+for (const run of new Set(findings.map(f => f.run).filter(Boolean))) {
+  assert(load("research/index.html").includes("Run "+run+". "), "No live description for "+run);
+}
