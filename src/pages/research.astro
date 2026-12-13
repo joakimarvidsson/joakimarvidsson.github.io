@@ -2,6 +2,7 @@
 import Site from '../layouts/Site.astro';
 import Explorer from '../components/Explorer.astro';
 import {gh} from '../library';
+import audit from '../../public/data/finops.json';
 import unity from '../../public/data/unity.json';
 import pilot from '../../public/data/pilot.json';
 import traces from '../../public/data/traces.json';
@@ -35,7 +36,7 @@ const notes:Record<string,string>={
 const sizes=[...new Set(performance.map(r=>r.rows))];
 ---
 <Site title="Research" description="Interactive results for pipeline repair, probability calibration and twelve controlled lakehouse failures.">
-<div class="intro"><span class="label">Reproducible experiments</span><h1>Research</h1><p class="lead">Change a cohort, a task or a failure mode to inspect the recorded result. These examples use published snapshots and run in your browser.</p><div class="links"><a href="#benchmark">AI agents</a><a href="#cohorts">Machine learning</a><a href="#recovery">Data platforms</a><a href="#unity">Panel diagnostics</a></div></div>
+<div class="intro"><span class="label">Reproducible experiments</span><h1>Research</h1><p class="lead">Change a cohort, a task or a failure mode to inspect the recorded result. These examples use published snapshots and run in your browser.</p><div class="links"><a href="#benchmark">AI agents</a><a href="#cohorts">Machine learning</a><a href="#recovery">Data platforms</a><a href="#unity">Panel diagnostics</a><a href="#finops">Cost audit</a></div></div>
 <section class="pair" id="benchmark">
 <div><span class="label">01 / PipelineBench</span><h2>What did the agents actually fix?</h2><p>Claude and Codex each passed all 12 pilot tasks on the first submitted repair, including independent checks. One Codex run hit a quota limit before submission and was restarted. This small sample cannot distinguish the tools or establish reliability across the 36-task suite.</p>
 <div class="links"><a href="https://joakimarvidsson.github.io/pipelinebench/">Leaderboard →</a><a href={gh+'/pipelinebench/blob/main/docs/pilot.md'}>Method ↗</a><a href="/data/pilot.json">Task data</a></div></div>
@@ -63,6 +64,12 @@ return {key:String(r.year),text:r.year+' · '+r.n.toLocaleString('en-US')+' loan
 <p>Both periods put 20% of observations into each bucket. Yet the number of assets falls and more continuous values go missing. This example uses deliberately simulated data. It makes no claims about Numerai observations or trading performance.</p>
 <div class="links"><a href={gh+'/numerai-unity-eda/blob/main/walkthrough.ipynb'}>Open the notebook ↗</a><a href="/data/unity.json">Synthetic data</a></div></div>
 <Explorer id="panel" label="Simulation / 72 dates" title="Compare time periods" choices={unity.map(s=>({key:s.split,text:s.split==='train'?'Training period':'Validation period',body:s.dates+' dates · '+s.rows.toLocaleString('en-US')+' rows. Mean assets per date '+s.assets+'. Missing continuous values '+pct(s.missing)+'. Turnover '+pct(s.turnover)+'. Central bin '+pct(s.central)+'.'}))}/>
+</section>
+<section class="pair" id="finops">
+<div><span class="label">06 / Lakehouse Cost Audit</span><h2>How much of a lower bill is a real saving?</h2>
+<p>The synthetic bill fell from $2,000 to $1,080. Missing workload measurements prevent a fair comparison. Instead, inspect the assumptions behind each recommendation. The modeled opportunities total USD 197.50–592.50 after excluding overlap.</p>
+<div class="links"><a href={gh+'/lakehouse-cost-audit/blob/main/docs/architecture.md'}>Audit method ↗</a><a href="/data/finops.json">Synthetic findings</a></div></div>
+<Explorer id="audit" label="Synthetic ledger / USD" title="Inspect a recommendation" choices={audit.map((f,i)=>({key:String(i),text:(i+1)+'. '+f.rule.replaceAll('_',' ')+(f.run?' · '+f.run:''),body:f.evidence+'. '+(f.disposition==='modeled'?'Modeled range USD '+Number(f.low).toFixed(2)+'–'+Number(f.high).toFixed(2)+'. ':f.disposition==='overlap'?'Already counted elsewhere. ':'Review only. ')+f.counterfactual+'. '+f.validation+'. Rollback: '+f.rollback+'.'}))}/>
 </section>
 <p><a href="/data/sources.json">Source revisions for these extracts</a></p>
 </Site>

@@ -10,6 +10,7 @@ from pathlib import Path
 out = Path("public/data")
 out.mkdir(exist_ok=True)
 pins = {
+    "lakehouse-cost-audit": "e0cd9b2",
     "numerai-unity-eda": "579c7a3",
     "franchise-loan-stats": "452887b",
     "temporal-ml-lab": "5cf1f83",
@@ -144,4 +145,12 @@ save("unity", [
         **{k:panel[split]["metrics"][k]["mean"] for k in ("turnover","assets","missing","central")}
     }
     for split in ("train","validation")
+])
+
+audit = json.loads(read("lakehouse-cost-audit","reports/demo/audit.json"))
+if audit["synthetic"] is not True or not audit["valid"]:
+    raise ValueError("Only verified synthetic billing inputs may be rendered")
+save("finops", [
+    {k:row[k] for k in ("rule","run","evidence","disposition","low","high","currency","counterfactual","validation","rollback")}
+    for row in audit["findings"]
 ])

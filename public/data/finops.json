@@ -1,0 +1,110 @@
+[
+  {
+    "rule": "oversized",
+    "run": "r1",
+    "evidence": "p95 CPU 12.0%, memory 26.0%",
+    "disposition": "modeled",
+    "low": "12.5000",
+    "high": "37.5000",
+    "currency": "USD",
+    "counterfactual": "Canary a smaller node size",
+    "validation": "Compare spill, errors and p95",
+    "rollback": "Restore previous size"
+  },
+  {
+    "rule": "oversized",
+    "run": "r2",
+    "evidence": "p95 CPU 12.0%, memory 26.0%",
+    "disposition": "modeled",
+    "low": "12.5000",
+    "high": "37.5000",
+    "currency": "USD",
+    "counterfactual": "Canary a smaller node size",
+    "validation": "Compare spill, errors and p95",
+    "rollback": "Restore previous size"
+  },
+  {
+    "rule": "oversized",
+    "run": "r3",
+    "evidence": "p95 CPU 12.0%, memory 26.0%",
+    "disposition": "modeled",
+    "low": "12.5000",
+    "high": "37.5000",
+    "currency": "USD",
+    "counterfactual": "Canary a smaller node size",
+    "validation": "Compare spill, errors and p95",
+    "rollback": "Restore previous size"
+  },
+  {
+    "rule": "retry",
+    "run": "r4",
+    "evidence": "Retry cost share 50.0%",
+    "disposition": "modeled",
+    "low": "100.000",
+    "high": "300.000",
+    "currency": "USD",
+    "counterfactual": "Eliminate repeated attempts",
+    "validation": "Replay failed inputs and compare success rate",
+    "rollback": "Reinstate retry policy"
+  },
+  {
+    "rule": "oversized",
+    "run": "r4",
+    "evidence": "p95 CPU 12.0%, memory 26.0%",
+    "disposition": "overlap",
+    "low": "0.00",
+    "high": "0.00",
+    "currency": "USD",
+    "counterfactual": "Canary a smaller node size",
+    "validation": "Compare spill, errors and p95",
+    "rollback": "Restore previous size"
+  },
+  {
+    "rule": "expensive_run",
+    "run": "r4",
+    "evidence": "Run exceeds twice the peer median",
+    "disposition": "review",
+    "low": "0.00",
+    "high": "0.00",
+    "currency": "USD",
+    "counterfactual": "Inspect the outlier plan",
+    "validation": "Compare input volume and query plan",
+    "rollback": "Revert plan changes"
+  },
+  {
+    "rule": "missing_tag",
+    "run": "",
+    "evidence": "No cost-centre tag",
+    "disposition": "review",
+    "low": "0.00",
+    "high": "0.00",
+    "currency": "USD",
+    "counterfactual": "Assign a cost centre",
+    "validation": "Confirm owner and check next export",
+    "rollback": "Restore tag map"
+  },
+  {
+    "rule": "interactive",
+    "run": "",
+    "evidence": "80 active hours",
+    "disposition": "review",
+    "low": "0.00",
+    "high": "0.00",
+    "currency": "USD",
+    "counterfactual": "Review interactive lifetime",
+    "validation": "Confirm working hours with owner",
+    "rollback": "Restore schedule"
+  },
+  {
+    "rule": "idle_warehouse",
+    "run": "",
+    "evidence": "Idle 60.0%, busy 6.0%",
+    "disposition": "modeled",
+    "low": "60.0000",
+    "high": "180.0000",
+    "currency": "USD",
+    "counterfactual": "Test a shorter auto-stop delay",
+    "validation": "Check queue depth and p95 latency",
+    "rollback": "Restore previous auto-stop"
+  }
+]

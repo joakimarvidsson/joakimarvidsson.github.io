@@ -10,6 +10,13 @@ export const projects: [string, string, string, string, string][] = [
     "/research/#benchmark",
   ],
   [
+    "lakehouse-cost-audit",
+    "Lakehouse Cost Audit",
+    "FinOps",
+    "Reconcile Databricks usage and test how overlapping recommendations affect modeled savings.",
+    "/research/#finops",
+  ],
+  [
     "franchise-loan-stats",
     "Franchise Loan Stats",
     "Data product",
@@ -53,6 +60,12 @@ export const projects: [string, string, string, string, string][] = [
   ],
 ];
 export const articles: [string, string, string, string][] = [
+  [
+    "FinOps",
+    "When does a lower bill count as savings?",
+    "A synthetic ledger shows why a cost comparison needs workload and service-level evidence.",
+    gh + "/lakehouse-cost-audit/blob/main/docs/architecture.md",
+  ],
   [
     "Evaluation",
     "Can AI coding agents reliably repair data pipelines?",

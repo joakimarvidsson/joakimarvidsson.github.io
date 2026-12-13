@@ -36,6 +36,7 @@ for (const [key, n] of [
   ["drills", 12],
   ["pilot", 24],
   ["unity", 2],
+  ["finops", 9],
   ["traces", 6],
 ])
   assert.equal(JSON.parse(load("data/" + key + ".json")).length, n);
@@ -46,5 +47,5 @@ console.log(
 const projectNames = [
   ...load("projects/index.html").matchAll(/aria-label="Source for ([^"]+)"/g),
 ].map((m) => m[1]);
-assert.equal(projectNames.length, 7);
-assert.equal(new Set(projectNames).size, 7);
+assert.equal(projectNames.length, 8);
+assert.equal(new Set(projectNames).size, 8);

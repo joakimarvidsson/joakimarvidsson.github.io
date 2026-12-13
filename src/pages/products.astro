@@ -5,7 +5,7 @@ import brands from '../../public/data/brands.json';
 import {gh} from '../library';
 ---
 <Site title="Products" description="Search SBA franchise lending history and explore tools for evaluating coding agents.">
-<div class="intro"><span class="label">Independent products</span><h1>Tools for real decisions</h1><p class="lead">One helps people research a franchise. The other helps engineering teams evaluate the agents they trust with their data.</p></div>
+<div class="intro"><span class="label">Independent products</span><h1>Tools for real decisions</h1><p class="lead">Research a franchise, review a compute bill or test an agent’s repair. Each tool exposes the evidence behind its results.</p></div>
 <section id="franchise" class="pair">
 <div><span class="label">Live / Public data</span><h2>Franchise Loan Stats</h2><p>What happened to other borrowers who financed the same franchise? Explore SBA 7(a) loan outcomes by brand, lender and industry. The live site explains matching decisions and the limits of comparisons.</p>
 <a class="button" href="https://franchiseloanstats.com/">Explore the site ↗</a></div>
@@ -16,4 +16,5 @@ import {gh} from '../library';
 <Explorer id="brand" label="Sample / FY2012–21" title="Choose a brand" choices={brands.map(b=>({key:b.slug,text:b.name,body:b.rate+'% charged off among '+b.n.toLocaleString('en-US')+' disbursed loans. The 95% Wilson interval runs from '+b.low+'% to '+b.high+'%.',url:'https://franchiseloanstats.com/brands/'+b.slug+'/'}))}/>
 </section>
 <section class="pair"><div><span class="label">Open benchmark</span><h2>PipelineBench</h2><p>Test how a coding agent handles late records, feature leakage and silent changes in units. Start with local fixtures and compare proposed repairs against additional checks.</p></div><div class="links"><a href="/research/#benchmark">Inspect a run →</a><a href={gh+'/pipelinebench'}>Get the harness ↗</a></div></section>
+<section class="pair"><div><span class="label">Local CLI / synthetic demo</span><h2>Lakehouse Cost Audit</h2><p>Check effective prices, signed corrections and overlapping recommendations from scoped Databricks exports. The audit runs locally and makes no changes to a workspace.</p></div><div class="links"><a href="/research/#finops">Inspect a finding →</a><a href={gh+'/lakehouse-cost-audit'}>Run the audit ↗</a></div></section>
 </Site>
