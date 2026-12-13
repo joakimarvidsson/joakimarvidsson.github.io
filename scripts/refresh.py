@@ -10,7 +10,7 @@ from pathlib import Path
 out = Path("public/data")
 out.mkdir(exist_ok=True)
 pins = {
-    "lakehouse-cost-audit": "e0cd9b2",
+    "lakehouse-cost-audit": "3e8a867",
     "numerai-unity-eda": "579c7a3",
     "franchise-loan-stats": "452887b",
     "temporal-ml-lab": "5cf1f83",

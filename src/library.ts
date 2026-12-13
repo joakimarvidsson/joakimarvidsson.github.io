@@ -67,6 +67,12 @@ export const articles: [string, string, string, string][] = [
     gh + "/lakehouse-cost-audit/blob/main/docs/architecture.md",
   ],
   [
+    "AI evaluation",
+    "One overwritten label in 36 repair sessions",
+    "What a single revision fixed and why a tie leaves the average effect of retries uncertain.",
+    gh + "/pipelinebench/blob/39f5958/docs/incident-pilot.md",
+  ],
+  [
     "Evaluation",
     "Can AI coding agents reliably repair data pipelines?",
     "Two coding tools solved the same twelve tasks. Why the result leaves a question about generalization.",
