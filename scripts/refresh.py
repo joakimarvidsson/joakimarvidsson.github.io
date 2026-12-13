@@ -10,6 +10,7 @@ from pathlib import Path
 out = Path("public/data")
 out.mkdir(exist_ok=True)
 pins = {
+    "agent-eval-lab": "172b8db",
     "lakehouse-cost-audit": "890042b",
     "numerai-unity-eda": "579c7a3",
     "franchise-loan-stats": "452887b",
@@ -162,3 +163,22 @@ assert research['source']=='Synthetic only'
 save('regimes',[r for r in research['contrasts'] if r['contrast']=='fast_minus_slow'])
 # Fixed amounts reconciled to the public performance_demo fixture.
 save('workloads',dict(synthetic=True,inference=[400,440,420,800],sql=[200,210,220,230]))
+
+# Publish only allowlisted fields from the synthetic example and its paired review.
+review = read("agent-eval-lab", "examples/review.md").decode()
+pairs = []
+for line in review.splitlines():
+    if not line.startswith("| ") or not line.endswith("pending |"):
+        continue
+    name, trial, before, after, change, _ = [v.strip() for v in line.strip("|").split("|")]
+    assert trial == "1" and change.startswith("+")
+    pairs.append(dict(name=name, before=before, after=after, delay=int(change)))
+assert len({r["name"] for r in pairs}) == len(pairs) == 8
+traces = [json.loads(line) for line in read("agent-eval-lab","examples/regression.jsonl").splitlines()]
+for pair in pairs:
+    cases = [t for t in traces if t["case"] == pair["name"]]
+    assert len(cases) == 2 and len({t["context"] for t in cases}) == 1
+    for t in cases:
+        assert t["arm"] in ("baseline", "candidate")
+        pair[t["arm"]] = [e["tool"] for e in t["events"]]
+save("trajectory", sorted(pairs, key=lambda r: r["name"] != "partial-write"))

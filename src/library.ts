@@ -52,6 +52,13 @@ export const projects: [string, string, string, string, string][] = [
     "/research/#unity",
   ],
   [
+    "agent-eval-lab",
+    "Agent Eval Lab",
+    "Release engineering",
+    "Inspect matched tool sequences and catch individual regressions hidden by a flat pass rate.",
+    "/lab/#trajectory",
+  ],
+  [
     "repo-radar",
     "repo-radar",
     "Developer tools",
@@ -60,6 +67,12 @@ export const projects: [string, string, string, string, string][] = [
   ],
 ];
 export const articles: [string, string, string, string][] = [
+  [
+    "Engineering",
+    "Two repairs got better. Two broke. The pass rate stayed flat.",
+    "Trace a synthetic release that passed six checks out of eight and still failed its deployment gate.",
+    "/writing/agent-review/",
+  ],
   [
     "FinOps",
     "When does a lower bill count as savings?",

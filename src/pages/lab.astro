@@ -1,6 +1,7 @@
 ---
 import Site from '../layouts/Site.astro';
 import Explorer from '../components/Explorer.astro';
+import pairs from '../../public/data/trajectory.json';
 import bills from '../../public/data/workloads.json';
 import episodes from '../../public/data/episodes.json';
 import shifts from '../../public/data/regimes.json';
@@ -26,6 +27,12 @@ import shifts from '../../public/data/regimes.json';
 <button type="button" id="reveal">Show recovery</button></div></section>
 <section id="regimes" class="pair"><div><span class="label">03 / Forecast stability</span><h2>How quickly does a model go stale?</h2><p>Across 48 simulated paths, a factor changes direction while its target is still maturing. Compare the mean rank correlation under two refit schedules. Each interval describes the paired difference across paths.</p><a href="https://github.com/joakimarvidsson/temporal-ml-lab/blob/d3f6a23/REGIMES.md">Study protocol ↗</a></div>
 <Explorer id="horizon" label="Synthetic paths / 95% interval" title="Forecast horizon" choices={shifts.map(s=>({key:String(s.horizon),text:s.horizon+' simulated periods',body:'Refitting every period versus every twelve periods changes mean rank correlation by '+s.estimate_low_high[0].toFixed(4)+'. Paired interval '+s.estimate_low_high[1].toFixed(4)+' to '+s.estimate_low_high[2].toFixed(4)+'.'}))}/></section>
+<section class="pair" id="trajectory">
+<div><span class="label">04 / Agent Eval Lab</span><h2>Did the final patch pass validation?</h2>
+<p>Both versions passed six of eight synthetic cases. Compare their tool calls. A patch made after validation invalidates the earlier result, even if the agent reports success.</p>
+<div class="links"><a href="/writing/agent-review/">Read the case study →</a><a href="/data/trajectory.json">Eight recorded pairs</a></div></div>
+<Explorer id="trajectory-case" label="Paired replay / synthetic" title="Choose a case" choices={pairs.map(r=>({key:r.name,text:r.name.replaceAll('-',' '),body:'Baseline: '+r.baseline.join(' → ')+' ('+r.before.replaceAll('_',' ')+'). Candidate: '+r.candidate.join(' → ')+' ('+r.after.replaceAll('_',' ')+'). Added latency: '+r.delay+' ms.',url:'https://github.com/joakimarvidsson/agent-eval-lab/blob/172b8db/examples/review.md'}))}/>
+</section>
 </Site>
 <style>
 input{display:block;width:100%;max-width:100%;margin:12px 0 24px;accent-color:var(--mint)}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid var(--coral);outline-offset:3px}strong{font-size:1.4rem;color:var(--mint)}.panel{min-width:0}

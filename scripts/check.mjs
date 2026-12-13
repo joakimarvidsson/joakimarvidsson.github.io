@@ -9,6 +9,7 @@ const pages = [
   "research/",
   "about/",
   "writing/",
+  "writing/agent-review/",
   "contact/",
 ];
 let checked = 0;
@@ -37,6 +38,7 @@ for (const [key, n] of [
   ["drills", 12],
   ["pilot", 24],
   ["unity", 2],
+  ["trajectory", 8],
   ["episodes", 9],
   ["regimes", 3],
   ["finops", 9],
@@ -50,9 +52,15 @@ console.log(
 const projectNames = [
   ...load("projects/index.html").matchAll(/aria-label="Source for ([^"]+)"/g),
 ].map((m) => m[1]);
-assert.equal(projectNames.length, 8);
-assert.equal(new Set(projectNames).size, 8);
+assert.equal(projectNames.length, 9);
+assert.equal(new Set(projectNames).size, 9);
 const findings = JSON.parse(load("data/finops.json"));
 for (const run of new Set(findings.map(f => f.run).filter(Boolean))) {
   assert(load("research/index.html").includes("Run "+run+". "), "No live description for "+run);
 }
+
+const pairs = JSON.parse(load("data/trajectory.json"));
+assert.equal(pairs.filter(r=>r.before==="pass" && r.after!=="pass").length,2);
+assert.equal(pairs.filter(r=>r.before!=="pass" && r.after==="pass").length,2);
+assert.deepEqual(pairs[0].candidate,["inspect","patch","validate","patch","submit"]);
+assert.match(load("rss.xml"), /<link>https:\/\/[^<]+\/writing\/agent-review\/<\/link>/);

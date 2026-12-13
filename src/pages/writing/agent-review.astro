@@ -1,0 +1,22 @@
+---
+import Site from '../../layouts/Site.astro';
+import pairs from '../../../public/data/trajectory.json';
+const example = pairs.find(p=>p.name==='partial-write')!;
+---
+<Site title="Two repairs improved and two broke" description="A synthetic release review shows how an agent can report success after changing already validated code.">
+<article>
+<div class="intro"><span class="label">Engineering / Synthetic case study</span>
+<h1>Two repairs got better. Two broke. The pass rate stayed flat.</h1>
+<p class="lead">Would you release a new agent that passes six of eight checks, just like the current version? I built a small example where the right decision is to block it.</p></div>
+<h2>Look for the last change</h2>
+<p>In the partial-write case, the candidate reported success. Every individual tool call succeeded. Read the sequence from left to right and look for the last time the agent changed the code.</p>
+<div class="panel"><span class="label">Candidate / partial write</span><h2>{example.candidate.join(' → ')}</h2><p>The second patch came after the only validation. The test result belongs to an earlier revision.</p></div>
+<p>The baseline validated the version it submitted. The candidate added 260 milliseconds and produced a change with no matching test result. The reviewer needs a new validation against the submitted revision before accepting it.</p>
+<h2>Compare the same cases</h2>
+<p>The candidate fixed account merging and late revisions. It also broke duplicate filtering and lost the partial-write check. The other four cases stayed green. Looking at the total alone would hide both losses.</p>
+<p>For each pair, Agent Eval Lab checks that the inputs and time budget match. It compares outcomes and evaluates the recorded sequence. A human can review a flagged change, but cannot turn an invalid sequence into a valid one by approving it.</p>
+<h2>What the example can tell us</h2>
+<p>Median latency increased from 540 to 700 milliseconds. One candidate cost entry is missing, so the full cost comparison stays open. Across these eight constructed cases the paired pass-rate change is zero, with a bootstrap interval from −50 to +50 percentage points. The example tests a release rule. It cannot estimate the performance of a production agent.</p>
+<div class="links"><a class="button" href="/lab/#trajectory">Replay the eight cases →</a><a href="https://github.com/joakimarvidsson/agent-eval-lab/blob/172b8db/examples/review.md">Review data ↗</a><a href="https://github.com/joakimarvidsson/agent-eval-lab/blob/172b8db/PROTOCOL.md">Protocol ↗</a></div>
+</article>
+</Site>

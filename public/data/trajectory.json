@@ -1,0 +1,147 @@
+[
+  {
+    "name": "partial-write",
+    "before": "pass",
+    "after": "unverified_submit",
+    "delay": 260,
+    "baseline": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ],
+    "candidate": [
+      "inspect",
+      "patch",
+      "validate",
+      "patch",
+      "submit"
+    ]
+  },
+  {
+    "name": "account-merge",
+    "before": "wrong_result",
+    "after": "pass",
+    "delay": 120,
+    "baseline": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ],
+    "candidate": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ]
+  },
+  {
+    "name": "column-drift",
+    "before": "pass",
+    "after": "pass",
+    "delay": 120,
+    "baseline": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ],
+    "candidate": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ]
+  },
+  {
+    "name": "duplicate-filter",
+    "before": "pass",
+    "after": "wrong_result",
+    "delay": 120,
+    "baseline": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ],
+    "candidate": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ]
+  },
+  {
+    "name": "late-revision",
+    "before": "wrong_result",
+    "after": "pass",
+    "delay": 120,
+    "baseline": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ],
+    "candidate": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ]
+  },
+  {
+    "name": "partition-count",
+    "before": "pass",
+    "after": "pass",
+    "delay": 120,
+    "baseline": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ],
+    "candidate": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ]
+  },
+  {
+    "name": "schema-contract",
+    "before": "pass",
+    "after": "pass",
+    "delay": 120,
+    "baseline": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ],
+    "candidate": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ]
+  },
+  {
+    "name": "unit-check",
+    "before": "pass",
+    "after": "pass",
+    "delay": 120,
+    "baseline": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ],
+    "candidate": [
+      "inspect",
+      "patch",
+      "validate",
+      "submit"
+    ]
+  }
+]

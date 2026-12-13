@@ -13,9 +13,9 @@ export const GET: APIRoute = ({ site }) =>
             "<item><title>" +
             escape(title) +
             "</title><link>" +
-            escape(url) +
+            escape(new URL(url,site).href) +
             "</link><guid>" +
-            escape(url) +
+            escape(new URL(url,site).href) +
             "</guid><description>" +
             escape(summary) +
             "</description></item>",
