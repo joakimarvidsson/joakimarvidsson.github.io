@@ -38,6 +38,13 @@ export const projects: [string, string, string, string, string][] = [
     "/research/#trace",
   ],
   [
+    "numerai-unity-eda",
+    "Numerai Unity EDA",
+    "Quantitative research",
+    "Use a synthetic panel to see why unchanged bins can hide shifts in coverage and missing data.",
+    "/research/#unity",
+  ],
+  [
     "repo-radar",
     "repo-radar",
     "Developer tools",
@@ -63,6 +70,12 @@ export const articles: [string, string, string, string][] = [
     "Designing data pipelines that survive failure",
     "A one-cent discrepancy, an interrupted write and the boundary between a file and a publication.",
     gh + "/lakehouse-reliability-lab/blob/main/docs/reliability.md",
+  ],
+  [
+    "Research",
+    "Can stable bins mask a changing panel?",
+    "Turnover, missing values and calendar boundaries in an explicitly simulated example.",
+    gh + "/numerai-unity-eda/blob/main/demo/report.md",
   ],
   [
     "Case study",

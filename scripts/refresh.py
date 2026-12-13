@@ -10,6 +10,7 @@ from pathlib import Path
 out = Path("public/data")
 out.mkdir(exist_ok=True)
 pins = {
+    "numerai-unity-eda": "579c7a3",
     "franchise-loan-stats": "452887b",
     "temporal-ml-lab": "5cf1f83",
     "pipelinebench": "2d56f8d",
@@ -132,3 +133,15 @@ save(
         for count, mode in sorted({(t["rows"], t["mode"]) for t in trials})
     ],
 )
+
+# Only the public synthetic aggregates are eligible for the website.
+panel = json.loads(read("numerai-unity-eda", "demo/summary.json"))
+if panel["source"] != "Synthetic control":
+    raise ValueError("Only approved synthetic controls may be rendered")
+save("unity", [
+    {
+        "split": split, "dates": panel[split]["dates"], "rows": panel[split]["rows"],
+        **{k:panel[split]["metrics"][k]["mean"] for k in ("turnover","assets","missing","central")}
+    }
+    for split in ("train","validation")
+])
