@@ -1,0 +1,29 @@
+---
+import Site from '../layouts/Site.astro';
+import films from '../../public/walkthroughs/index.json';
+const sources = [
+  ['lakehouse-cost-audit','v0.2.0/docs/workloads.md'],
+  ['agentic-data-engineer','v0.1.0/reports/comparison.md'],
+  ['lakehouse-reliability-lab','v1.1.0/docs/observability.md']
+];
+---
+<Site title="Walkthroughs" description="Three captioned demonstrations of workload cost, a missing zero and recovery from an unusual balance change.">
+<div class="intro"><span class="label">Field notes / Video</span><h1>Three decisions in 84 seconds</h1>
+<p class="lead">Follow a simulated workload, a filter repair and a ledger incident. These silent, captioned animations use recorded synthetic examples. Each has a transcript and a link to the underlying experiment.</p>
+<div class="links">{films.map(f=><a href={'#'+f.slug}>{f.name}</a>)}</div></div>
+{films.map((film,i)=><section id={film.slug}>
+<span class="label">0{i+1} / {film.name} · 28 seconds</span><h2 id={film.slug+'-title'}>{film.title}</h2>
+<video aria-labelledby={film.slug+'-title'} controls playsinline preload="none" width="1280" height="720" poster={'/walkthroughs/'+film.slug+'.png'} src={'/walkthroughs/'+film.slug+'.mp4'}>
+<track src={'/walkthroughs/'+film.slug+'.vtt'} kind="captions" srclang="en" label="English" />
+</video>
+<details><summary>Read the transcript</summary>
+{film.steps.map((s,j)=><p><strong>00:{String(j*7).padStart(2,'0')} · {s.title}</strong><br/>{s.text}</p>)}
+</details>
+<div class="links"><a href={film.link}>{film.cta} →</a><a href={'https://github.com/joakimarvidsson/'+sources[i][0]+'/blob/'+sources[i][1]}>Method ↗</a><a href={'/walkthroughs/'+film.slug+'.mp4'} download>Download MP4</a></div>
+</section>)}
+</Site>
+<style>
+section{max-width:920px;margin:4rem auto;padding-top:2rem;border-top:1px solid var(--line)}
+video{display:block;width:100%;height:auto;border-radius:10px;background:var(--panel)}
+details{margin:1.5rem 0}summary{cursor:pointer;font-weight:600}
+</style>

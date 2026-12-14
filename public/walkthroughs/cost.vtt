@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+April list cost reached $800 against a three-month
+median of $420. Start with the change in workload.
+
+00:00:07.000 --> 00:00:14.000
+Forty million tokens cost $20 per million. The same
+$800 covers 200,000 requests at $4 per thousand.
+
+00:00:14.000 --> 00:00:21.000
+Cutting usage by 10% would reduce the modeled cost from
+$800 to $720. That $80 is a hypothesis.
+
+00:00:21.000 --> 00:00:28.000
+Match completed work, check error rates and compare p95
+latency. Roll back if service deteriorates.

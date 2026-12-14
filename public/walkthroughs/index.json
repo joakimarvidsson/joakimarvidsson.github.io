@@ -1,0 +1,77 @@
+[
+  {
+    "slug": "cost",
+    "name": "Lakehouse Cost Audit",
+    "title": "What changed in April?",
+    "link": "/lab/#cost",
+    "cta": "Test the cost scenario",
+    "steps": [
+      {
+        "title": "Spot the jump",
+        "text": "April list cost reached $800 against a three-month median of $420. Start with the change in workload."
+      },
+      {
+        "title": "Check the denominator",
+        "text": "Forty million tokens cost $20 per million. The same $800 covers 200,000 requests at $4 per thousand."
+      },
+      {
+        "title": "Model one change",
+        "text": "Cutting usage by 10% would reduce the modeled cost from $800 to $720. That $80 is a hypothesis."
+      },
+      {
+        "title": "Protect the service",
+        "text": "Match completed work, check error rates and compare p95 latency. Roll back if service deteriorates."
+      }
+    ]
+  },
+  {
+    "slug": "repair",
+    "name": "Agentic Data Engineer",
+    "title": "Where did the zeros go?",
+    "link": "/research/#trace",
+    "cta": "Explore the repair traces",
+    "steps": [
+      {
+        "title": "Reproduce",
+        "text": "The input contains a missing value, zero and two. The original filter returns only two."
+      },
+      {
+        "title": "Diagnose",
+        "text": "Python treats both zero and None as false. The business rule only excludes missing values."
+      },
+      {
+        "title": "Inspect the patch",
+        "text": "The offline rules engine proposes an explicit None check. Zero now survives the filter."
+      },
+      {
+        "title": "Verify",
+        "text": "The public test passed in Docker. A reviewer still needs to inspect the change and run independent checks."
+      }
+    ]
+  },
+  {
+    "slug": "recovery",
+    "name": "Lakehouse Reliability Lab",
+    "title": "Can a valid delivery be wrong?",
+    "link": "/lab/#observe",
+    "cta": "Replay the incident",
+    "steps": [
+      {
+        "title": "Establish context",
+        "text": "The published total is 18,470 cents. The next delivery should add one cent to each of twenty accounts."
+      },
+      {
+        "title": "Inspect the candidate",
+        "text": "The candidate total jumps to 68,490 cents. One account received an extra 50,000 cents."
+      },
+      {
+        "title": "Investigate",
+        "text": "The median change is one cent. One outlier triggers review. A uniform shift could escape this check."
+      },
+      {
+        "title": "Recover",
+        "text": "The corrected total is 18,490 cents. Both partitions reconcile, and the replay publishes a new snapshot."
+      }
+    ]
+  }
+]

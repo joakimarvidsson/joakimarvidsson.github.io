@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+The input contains a missing value, zero and two. The
+original filter returns only two.
+
+00:00:07.000 --> 00:00:14.000
+Python treats both zero and None as false. The business
+rule only excludes missing values.
+
+00:00:14.000 --> 00:00:21.000
+The offline rules engine proposes an explicit None
+check. Zero now survives the filter.
+
+00:00:21.000 --> 00:00:28.000
+The public test passed in Docker. A reviewer still
+needs to inspect the change and run independent checks.

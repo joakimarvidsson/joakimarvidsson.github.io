@@ -6,6 +6,7 @@ const pages = [
   "projects/",
   "products/",
   "lab/",
+  "walkthroughs/",
   "research/",
   "about/",
   "writing/",
@@ -67,3 +68,13 @@ assert.deepEqual(pairs[0].candidate,["inspect","patch","validate","patch","submi
 assert.match(load("rss.xml"), /<link>https:\/\/[^<]+\/writing\/agent-review\/<\/link>/);
 
 assert(load("Joakim-Arvidsson-CV.pdf").startsWith("%PDF-"));
+const films = JSON.parse(load("walkthroughs/index.json"));
+assert.deepEqual(films.map(f=>f.slug),["cost","repair","recovery"]);
+for (const {slug, steps} of films) {
+  const cues=load("walkthroughs/"+slug+".vtt");
+  assert.equal(steps.length,4);
+  assert.equal(cues.match(/-->/g).length,4);
+  assert(cues.includes("00:00:28.000"));
+  for (const step of steps) assert(cues.replace(/\s+/g," ").includes(step.text));
+  assert(existsSync("dist/walkthroughs/"+slug+".png"));
+}

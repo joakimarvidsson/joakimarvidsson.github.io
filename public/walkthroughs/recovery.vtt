@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.000
+The published total is 18,470 cents. The next delivery
+should add one cent to each of twenty accounts.
+
+00:00:07.000 --> 00:00:14.000
+The candidate total jumps to 68,490 cents. One account
+received an extra 50,000 cents.
+
+00:00:14.000 --> 00:00:21.000
+The median change is one cent. One outlier triggers
+review. A uniform shift could escape this check.
+
+00:00:21.000 --> 00:00:28.000
+The corrected total is 18,490 cents. Both partitions
+reconcile, and the replay publishes a new snapshot.
