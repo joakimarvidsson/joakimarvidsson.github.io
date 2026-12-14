@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+import {linkedin} from '../library';
+---
+<Site title="Consulting" description="Read-only reviews of Databricks cost, data reliability and AI-assisted pipeline repair with Joakim Arvidsson.">
+<div class="intro"><span class="label">Consulting / Brisbane, Australia</span>
+<h1>What would you need to see before making the change?</h1>
+<p class="lead">I help data teams test one decision at a time. Start with a recent bill, a failed refresh or a proposed AI repair. The review ends with evidence, a recommended action and a way to check the outcome.</p></div>
+<section class="pair"><div><span class="label">01 / Databricks cost review</span><h2>Would a smaller cluster still meet the deadline?</h2>
+<p>We agree on the workload, output volume and service target. I reconcile scoped usage with effective rates, trace cost to jobs and flag overlapping estimates. A lower bill alone cannot establish a saving.</p>
+<a href="/lab/#cost">Try the synthetic scenario →</a></div>
+<div class="panel"><span class="label">Deliverable</span><h2>Cost ledger and test plan</h2><p>Ranked opportunities with assumptions, missing evidence and rollback criteria. For each proposed change, compare cost per successful unit, p95 duration and error rate.</p></div></section>
+<section class="pair"><div><span class="label">02 / Pipeline reliability</span><h2>Can the team replay a failed delivery safely?</h2>
+<p>I reconstruct the failure on a disposable copy, trace the last valid publication and test what happens when records arrive late or twice.</p><a href="/lab/#observe">Replay a simulated incident →</a></div>
+<div class="panel"><span class="label">Deliverable</span><h2>Recovery runbook</h2><p>A reproducible failure case, reconciliation checks and a sequence of actions for recovering a known-good snapshot. Unverified recovery paths are listed separately.</p></div></section>
+<section class="pair"><div><span class="label">03 / Agent evaluation</span><h2>Which repairs need a human reviewer?</h2>
+<p>I compare tools against the same task snapshots, keep additional checks apart from author feedback and trace the last validated change.</p><a href="/writing/agent-review/">Read the synthetic case study →</a></div>
+<div class="panel"><span class="label">Deliverable</span><h2>Paired evaluation report</h2><p>First-attempt and eventual results, individual regressions, timing and a proposed release rule. Missing cost data remains unknown.</p></div></section>
+<section class="intro"><h2>Start with a short description</h2><p>Tell me the decision, what went wrong last time and how you measure success. Keep credentials, customer records, invoices and private code out of the first message. We can agree on a read-only scope and a suitable environment before sharing any data.</p>
+<div class="links"><a class="button" href={linkedin}>Contact me on LinkedIn ↗</a><a href="/Joakim-Arvidsson-CV.pdf" download>Download project CV (PDF)</a></div></section>
+</Site>

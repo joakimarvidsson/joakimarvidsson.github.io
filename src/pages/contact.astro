@@ -3,6 +3,6 @@ import Site from '../layouts/Site.astro';
 import {gh,linkedin,kaggle} from '../library';
 ---
 <Site title="Contact" description="Contact Joakim Arvidsson about data platforms, applied machine learning and open-source research.">
-<div class="intro"><span class="label">Contact / Brisbane · UTC+10</span><h1>Get in touch</h1><p class="lead">I’d like to hear about a pipeline failure your tests missed, a model evaluation you’re wrestling with or a project where I can help.</p></div>
+<div class="intro"><span class="label">Contact / Brisbane · UTC+10</span><h1>Get in touch</h1><p class="lead">I’d like to hear about a pipeline failure your tests missed, a model evaluation you’re wrestling with or a project where I can help.</p><a href="/consulting/">Explore consulting reviews →</a></div>
 {[['Professional','Roles and collaborations',linkedin,'LinkedIn'],['Open source','Issues and contributions',gh,'GitHub'],['Research','Competitive machine learning',kaggle,'Kaggle']].map(([tag,title,href,label])=><div class="row"><span class="label">{tag}</span><h2>{title}</h2><a href={href}>{label} ↗</a></div>)}
 </Site>

@@ -32,3 +32,7 @@ For a domain migration, verify ownership, configure DNS and the Pages custom dom
 ## Published checks
 
 A Lighthouse 13.8.0 audit of the deployed home page at commit 9577ffb on 13 December 2026 AEST reported 100 for performance, accessibility, best practices and SEO. Chrome ran headless with extensions disabled and default simulated mobile throttling. This single lab measurement varies with environment. Keyboard testing also exposed an indistinct focus ring that required a separate CSS fix.
+
+## Project CV
+
+The public profile contains project evidence and links to the professional profile for employment history. Edit `materials/profile.html`, then use an existing WeasyPrint installation to regenerate `public/Joakim-Arvidsson-CV.pdf`. Check the rendered page, its nine annotations, publication date and the linked research before committing. The site build uses the committed PDF.

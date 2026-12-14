@@ -2,7 +2,7 @@
 import {gh} from '../library';
 import '../style.css';
 const {title, description}=Astro.props;
-const pages=['Projects','Research','Products','Writing','About','Contact'];
+const pages=['Projects','Research','Products','Writing','Consulting','About','Contact'];
 const canonical = new URL(Astro.url.pathname,Astro.site);
 const pageTitle = title ? title+' · Joakim Arvidsson' : 'Joakim Arvidsson · AI & Data Engineering';
 const schema = { '@context':'https://schema.org','@type':'ProfilePage',mainEntity:{'@type':'Person',name:'Joakim Arvidsson',url:Astro.site,jobTitle:'Senior Data Engineer',sameAs:[gh]} };

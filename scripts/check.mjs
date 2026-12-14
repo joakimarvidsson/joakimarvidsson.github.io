@@ -11,6 +11,7 @@ const pages = [
   "writing/",
   "writing/agent-review/",
   "contact/",
+  "consulting/",
 ];
 let checked = 0;
 for (const page of pages) {
@@ -64,3 +65,5 @@ assert.equal(pairs.filter(r=>r.before==="pass" && r.after!=="pass").length,2);
 assert.equal(pairs.filter(r=>r.before!=="pass" && r.after==="pass").length,2);
 assert.deepEqual(pairs[0].candidate,["inspect","patch","validate","patch","submit"]);
 assert.match(load("rss.xml"), /<link>https:\/\/[^<]+\/writing\/agent-review\/<\/link>/);
+
+assert(load("Joakim-Arvidsson-CV.pdf").startsWith("%PDF-"));

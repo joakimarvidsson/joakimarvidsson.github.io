@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en-AU">
+<meta charset="utf-8">
+<title>Joakim Arvidsson · Senior Data Engineer</title>
+<meta name="author" content="Joakim Arvidsson">
+<style>
+@page{size:A4;margin:18mm 19mm 17mm}
+body{margin:0;font:10.5pt/1.43 "Arial",sans-serif;color:#152f38}
+header{border-top:3pt solid #006751;padding-top:12pt}
+h1{font:35pt/1.08 Georgia,serif;letter-spacing:-1.2pt;margin:4pt 0 6pt}
+h2{font:bold 9pt Arial,sans-serif;text-transform:uppercase;letter-spacing:1.3pt;color:#006751;border-bottom:1px solid #aec5bf;padding-bottom:5pt;margin:16pt 0 8pt}
+h3{font-size:11.5pt;margin:9pt 0 2pt}
+p{margin:0 0 6pt}
+a{color:#005945;text-decoration:underline;text-underline-offset:2pt}
+small{font-size:9pt;color:#3c5559}header b{font-size:13pt}footer{margin-top:15pt;padding-top:8pt;border-top:1px solid #aec5bf}
+</style>
+<header>
+<small>BRISBANE, AUSTRALIA &nbsp; / &nbsp; PROJECT CV &nbsp; / &nbsp; DECEMBER 2026</small>
+<h1>Joakim Arvidsson</h1>
+<p><b>Senior Data Engineer · Applied ML and AI evaluation</b></p>
+<p><a href="https://joakimarvidsson.github.io/">Portfolio</a> &nbsp; · &nbsp; <a href="https://github.com/joakimarvidsson">GitHub</a> &nbsp; · &nbsp; <a href="https://www.linkedin.com/in/joakim-arvidsson-7a2ab8">LinkedIn and employment history</a></p>
+</header>
+<h2>Engineering focus</h2>
+<p>I work on production lakehouses with AWS and Databricks. My independent projects test whether a data pipeline recovers correctly, whether an AI repair holds up on new inputs and whether a reported cost reduction survives a change in workload.</p>
+<h2>Selected public work</h2>
+<h3><a href="https://github.com/joakimarvidsson/lakehouse-cost-audit">Lakehouse Cost Audit</a> · Cost attribution</h3>
+<p>Built a local CLI that reconciles metered usage with effective prices and checks volume and latency by job. A synthetic regression test catches a slower workload hidden by unchanged overall p95 latency.</p>
+<h3><a href="https://joakimarvidsson.github.io/pipelinebench/incidents/">PipelineBench</a> · Agent evaluation</h3>
+<p>Designed a two-file repair benchmark with an independent scorer. In 36 sessions across 12 incidents and three workflows, 35 first proposals passed. One revision fixed a label ordering error. The small sample leaves the overall benefit of retries open.</p>
+<h3><a href="https://github.com/joakimarvidsson/lakehouse-reliability-lab">Lakehouse Reliability Lab</a> · Recovery and observability</h3>
+<p>Created twelve failure drills for a local DuckDB and Parquet pipeline. Added a read-only monitor that checks lineage and flags unusual changes before publication. Documented a uniform shift that the statistical check misses.</p>
+<h3><a href="https://github.com/joakimarvidsson/temporal-ml-lab">Temporal ML Lab</a> · Forecast validation</h3>
+<p>Evaluated models across five annual SBA cohorts with a three-year label maturity gap. Demonstrated how a lower prediction loss can coexist with systematic overestimation. Tested retraining schedules on 48 simulated paths.</p>
+<h3><a href="https://franchiseloanstats.com/">Franchise Loan Stats</a> · Independent data product</h3>
+<p>Built a public search site from nearly two million SBA approval records. Reconciled brand identifiers across vintages and published outcome estimates with uncertainty intervals, validation checks and a documented correction process.</p>
+<h2>Tools and research</h2>
+<p>Python · SQL · DuckDB · Spark · Terraform · Docker · GitHub Actions · scikit-learn</p>
+<p><a href="https://www.kaggle.com/joebeachcapital">Kaggle</a> · Discussions Legacy Grandmaster · Competitions Expert</p>
+<footer><small>joakimarvidsson.github.io &nbsp; / &nbsp; github.com/joakimarvidsson</small></footer>
+</html>
